@@ -51,7 +51,7 @@ const imagery: Partial<Record<LayerId, Cesium.ImageryLayer>> = {};
 const sources: Partial<Record<LayerId, Cesium.GeoJsonDataSource>> = {};
 const shipEntities = new Map<string, Cesium.Entity>();
 
-function wms(desc: { url: string; layers: string; credit: string }): Cesium.ImageryLayer {
+function wms(desc: { url: string; layers: string; credit: string }, noteOnError?: string): Cesium.ImageryLayer {
   const provider = new Cesium.WebMapServiceImageryProvider({
     url: desc.url,
     layers: desc.layers,
@@ -59,8 +59,18 @@ function wms(desc: { url: string; layers: string; credit: string }): Cesium.Imag
     credit: desc.credit,
     enablePickFeatures: false,
   });
-  const layer = viewer.imageryLayers.addImageryProvider(provider);
-  return layer;
+  if (noteOnError) {
+    let noted = false;
+    provider.errorEvent.addEventListener(() => {
+      if (noted) return;
+      noted = true;
+      const foot = document.querySelector('#foot');
+      if (foot && !String(foot.textContent || '').includes(noteOnError)) {
+        foot.textContent = `${noteOnError}. ${foot.textContent || ''}`;
+      }
+    });
+  }
+  return viewer.imageryLayers.addImageryProvider(provider);
 }
 
 function addGeo(id: LayerId, data: object, color: string, point = true): void {
@@ -93,7 +103,7 @@ function addGeo(id: LayerId, data: object, color: string, point = true): void {
 }
 
 const g = gebcoWms();
-imagery.gebco = wms(g);
+imagery.gebco = wms(g, 'GEBCO WMS not loaded');
 imagery.gebco.show = enabled.gebco;
 const e = emodnetBathyWms();
 imagery['emodnet-bathy'] = wms(e);

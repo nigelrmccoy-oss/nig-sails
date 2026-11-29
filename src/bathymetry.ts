@@ -9,7 +9,12 @@ export type WmsLayer = {
   enabled: boolean;
 };
 
-/** GEBCO_LATEST is the usual public WMS layer name; confirm if a bake fails. */
+/**
+ * Layer name confirmed from GetCapabilities on https://wms.gebco.net/mapserv
+ * (Name GEBCO_LATEST, shaded-relief grid). Docs:
+ * https://www.gebco.net/data-products/gebco-web-services/web-map-service
+ * If that service is down, leave this name; do not invent another.
+ */
 export function gebcoWms(): WmsLayer {
   return {
     id: 'gebco',
