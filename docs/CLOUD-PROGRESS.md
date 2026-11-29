@@ -27,7 +27,7 @@ Overpass: use `overpass-api.de`, `overpass.kumi.systems`, or `overpass.private.c
 | 08b `08b-cables-emodnet.md` | done | 124 thinned WFS features (telecom, power, pipeline). No Dutch telecom layer was in the WFS list. Not merged yet (08c). |
 | 08c `08c-cables-layer.md` | done | One cables toggle: historic ESTIMATE routes plus OSM and EMODnet. Baked cable cards read entity properties. |
 | 09a `09a-research-noaa.md` | done | `--go --source=noaa` queries Wikidata for oceanexplorer.noaa.gov items with coordinates. The query timed out on 2026-11-29; fixture was not rewritten. |
-| 09b `09b-research-soi-mbari.md` | not done | |
+| 09b `09b-research-soi-mbari.md` | done | `--source=soi`, `--source=mbari`, and `--source=soi-mbari`. Both Wikidata queries timed out; the eastern Pacific SOI pin was left in place. |
 | 09c `09c-research-onc-oet.md` | not done | |
 | 10 `10-webcams.md` | not done | |
 | 11a `11a-ndbc-live.md` | not done | |
@@ -46,4 +46,4 @@ Existing GLBs in `public/models/` (from the scaffold, Blender `scripts/make-ship
 
 ## Last test
 
-`npm test` and `npm run build` passed for step 09a (NOAA research bake script).
+`npm test` and `npm run build` passed for step 09b (SOI and MBARI bake sources).

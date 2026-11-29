@@ -5,7 +5,8 @@
  * oceanexplorer.noaa.gov and that already have coordinates (CC0). Those rows
  * are merged by id. Existing fixture rows are never dropped.
  * A failed query leaves data/research-sites.json unchanged.
- * Later steps add --source=soi, mbari, onc, oet.
+ * --source=soi and --source=mbari (or --source=soi-mbari) use the same rule.
+ * --source=onc and --source=oet are added in the next step.
  */
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 
@@ -21,6 +22,18 @@ const SOURCES = {
     sourceName: 'NOAA Ocean Exploration',
     licence: 'US public domain (NOAA); coordinates are CC0 Wikidata facts',
   },
+  soi: {
+    host: 'schmidtocean.org',
+    org: 'Schmidt Ocean Institute',
+    sourceName: 'Schmidt Ocean Institute',
+    licence: 'link out; SOI terms; coordinates are CC0 Wikidata facts',
+  },
+  mbari: {
+    host: 'mbari.org',
+    org: 'MBARI',
+    sourceName: 'MBARI',
+    licence: 'link out; MBARI site terms; coordinates are CC0 Wikidata facts',
+  },
 };
 
 console.log(JSON.stringify({
@@ -32,16 +45,18 @@ console.log(JSON.stringify({
 }, null, 2));
 if (!go) process.exit(0);
 
-const spec = SOURCES[sourceArg];
-if (!spec) {
-  console.error(`Unknown --source=${sourceArg}. This step implements: ${Object.keys(SOURCES).join(', ')}`);
+const names = sourceArg === 'soi-mbari' ? ['soi', 'mbari'] : [sourceArg];
+const specs = names.map((name) => SOURCES[name]).filter(Boolean);
+if (specs.length !== names.length) {
+  console.error(`Unknown --source=${sourceArg}. This step implements: ${Object.keys(SOURCES).join(', ')}, soi-mbari`);
   process.exit(1);
 }
 
-const query = `
+function queryFor(host) {
+  return `
 SELECT ?item ?itemLabel ?lat ?lon ?site WHERE {
   ?item wdt:P856 ?site .
-  FILTER(CONTAINS(STR(?site), "${spec.host}"))
+  FILTER(CONTAINS(STR(?site), "${host}"))
   ?item p:P625 ?stmt .
   ?stmt ps:P625 ?coord .
   FILTER NOT EXISTS { ?stmt wikibase:rank wikibase:DeprecatedRank . }
@@ -51,13 +66,14 @@ SELECT ?item ?itemLabel ?lat ?lon ?site WHERE {
 }
 LIMIT 12
 `;
+}
 
 function qidOf(uri) {
   const m = String(uri || '').match(/Q\d+$/);
   return m ? m[0] : '';
 }
 
-try {
+async function fetchBindings(spec) {
   const res = await fetch(SPARQL, {
     method: 'POST',
     headers: {
@@ -65,42 +81,57 @@ try {
       Accept: 'application/sparql-results+json',
       'Content-Type': 'application/x-www-form-urlencoded',
     },
-    body: `query=${encodeURIComponent(query)}`,
-    signal: AbortSignal.timeout(35_000),
+    body: `query=${encodeURIComponent(queryFor(spec.host))}`,
+    signal: AbortSignal.timeout(25_000),
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`${spec.host} HTTP ${res.status}`);
   const json = await res.json();
-  const bindings = json?.results?.bindings || [];
+  return json?.results?.bindings || [];
+}
+
+try {
   const prev = JSON.parse(readFileSync(OUT, 'utf8'));
   if (!Array.isArray(prev) || prev.length < 6) throw new Error('fixture missing');
   const ids = new Set(prev.map((r) => r.id));
   const extra = [];
-  for (const b of bindings) {
-    const q = qidOf(b.item?.value);
-    const lat = Number(b.lat?.value);
-    const lon = Number(b.lon?.value);
-    const site = b.site?.value || '';
-    const name = b.itemLabel?.value || '';
-    if (!q || !name || name === q || !site.startsWith('https://')) continue;
-    if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-    const id = `wd-${q}`;
-    if (ids.has(id)) continue;
-    ids.add(id);
-    extra.push({
-      id,
-      name,
-      org: spec.org,
-      lat,
-      lon,
-      year: '',
-      notes: `Coordinate published on Wikidata for an item whose official website is ${spec.host}.`,
-      sourceName: spec.sourceName,
-      sourceUrl: site,
-      licence: spec.licence,
-    });
+  const failures = [];
+  for (const spec of specs) {
+    let bindings = [];
+    try {
+      bindings = await fetchBindings(spec);
+    } catch (err) {
+      failures.push(`${spec.host}: ${err instanceof Error ? err.message : err}`);
+      console.error(failures[failures.length - 1]);
+      continue;
+    }
+    for (const b of bindings) {
+      const q = qidOf(b.item?.value);
+      const lat = Number(b.lat?.value);
+      const lon = Number(b.lon?.value);
+      const site = b.site?.value || '';
+      const name = b.itemLabel?.value || '';
+      if (!q || !name || name === q || !site.startsWith('https://')) continue;
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+      const id = `wd-${q}`;
+      if (ids.has(id)) continue;
+      ids.add(id);
+      extra.push({
+        id,
+        name,
+        org: spec.org,
+        lat,
+        lon,
+        year: '',
+        notes: `Coordinate published on Wikidata for an item whose official website is ${spec.host}.`,
+        sourceName: spec.sourceName,
+        sourceUrl: site,
+        licence: spec.licence,
+      });
+    }
   }
   if (extra.length === 0) {
-    console.log(JSON.stringify({ added: 0, note: 'query returned no new rows; file not rewritten' }));
+    if (failures.length === specs.length) throw new Error(failures.join('; '));
+    console.log(JSON.stringify({ added: 0, failures, note: 'no new rows; file not rewritten' }));
     process.exit(0);
   }
   const tmp = new URL('../data/research-sites.json.tmp', import.meta.url);
