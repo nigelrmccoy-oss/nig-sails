@@ -12,6 +12,10 @@ export type LightRec = {
   sourceName: string;
   sourceUrl: string;
   licence: string;
+  /** Optional light character from OSM seamark tags, e.g. Fl(2) 10s. */
+  character?: string;
+  /** Optional nominal range in nautical miles, when the seamark tag is numeric. */
+  rangeNm?: number | null;
 };
 
 export function allLights(): LightRec[] {
