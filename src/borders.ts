@@ -37,3 +37,16 @@ export function borderSources(): VectorSource[] {
 export function bordersCollection(): FeatureCollection {
   return bordersJson as unknown as FeatureCollection;
 }
+
+/**
+ * Marine Regions EEZ polygons as WMS. GetCapabilities name `eez`
+ * ("Exclusive Economic Zones (200 NM) v12"). Credit VLIZ. Not legal advice.
+ * A global EEZ shapefile is not committed.
+ */
+export function eezWms(): { url: string; layers: string; credit: string } {
+  return {
+    url: ENDPOINTS.marineRegionsWms,
+    layers: 'eez',
+    credit: '© VLIZ / Marine Regions — EEZ boundaries, not legal advice',
+  };
+}

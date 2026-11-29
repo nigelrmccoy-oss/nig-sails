@@ -7,6 +7,7 @@ import { bindLayerRail } from './ui/layerRail.ts';
 import { bindCard } from './cards.ts';
 import { LAYERS, defaultEnabled, type LayerId } from './layers.ts';
 import { gebcoWms, emodnetBathyWms } from './bathymetry.ts';
+import { bordersCollection, eezWms } from './borders.ts';
 import { wrecksCollection } from './wrecks.ts';
 import { cablesCollection } from './cables.ts';
 import { portsCollection } from './ports.ts';
@@ -113,6 +114,11 @@ if (density.layers) {
   imagery.density = wms(density);
   imagery.density.show = enabled.density;
 }
+const ez = eezWms();
+imagery.eez = wms(ez);
+imagery.eez.show = enabled.eez;
+const bordersFc = bordersCollection();
+if (bordersFc.features.length > 0) addGeo('borders', bordersFc, '#c5d0dc', false);
 
 addGeo('wrecks', wrecksCollection(), '#e3b341');
 addGeo('ports', portsCollection(), '#7fd4ff');
