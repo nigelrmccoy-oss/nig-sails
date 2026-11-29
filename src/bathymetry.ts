@@ -47,3 +47,19 @@ export function noaaBathyInfo(): { id: string; url: string; credit: string } {
     credit: 'NOAA NCEI bathymetry (US public domain)',
   };
 }
+
+/**
+ * NOAA NCEI Coastal Relief Model as a key-free WMS.
+ * Confirmed 2026-11-29: GetCapabilities on ENDPOINTS.noaaBathyWms lists layer CRM_mosaic.
+ * The interactive viewer (ENDPOINTS.noaaNcei) uses the same NCEI ImageServer family.
+ * Not Cesium ion, not a paid NOAA endpoint. main.ts is left for a later hook.
+ */
+export function noaaBathyWms(): WmsLayer {
+  return {
+    id: 'noaa-bathy',
+    url: ENDPOINTS.noaaBathyWms,
+    layers: 'CRM_mosaic',
+    credit: 'NOAA NCEI Coastal Relief Model (US public domain)',
+    enabled: false,
+  };
+}

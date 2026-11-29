@@ -5,6 +5,8 @@ export const ENDPOINTS = {
   gebcoWmsInfo: 'https://www.gebco.net/data-products/gebco-web-services/web-map-service',
   emodnetBathyWms: 'https://ows.emodnet-bathymetry.eu/wms',
   noaaNcei: 'https://www.ncei.noaa.gov/maps/bathymetry/',
+  /** Key-free WMS (GetCapabilities layer CRM_mosaic). US coastal relief, public domain. */
+  noaaBathyWms: 'https://gis.ngdc.noaa.gov/arcgis/services/DEM_mosaics/CRM_mosaic/ImageServer/WMSServer',
   worldPortIndex: 'https://msi.nga.mil/Publications/WPI',
   openSeaMap: 'https://t1.openseamap.org/seamark/',
   osmTiles: 'https://tile.openstreetmap.org/',
