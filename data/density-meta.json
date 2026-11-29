@@ -1,4 +1,14 @@
 {
-  "status": "stub",
-  "source": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density"
+  "status": "metadata",
+  "licence": "Creative Commons Attribution 4.0",
+  "licenceUrl": "https://datacatalog.worldbank.org/public-licenses?fragment=cc",
+  "source": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
+  "imf": "https://www.imf.org/en/Topics/climate-change/ocean-and-climate",
+  "year": "2019 dataset published on the catalog; file last-modified checked at bake time",
+  "recommendedLayer": "shipdensity_global.zip (all traffic). Sibling zips: commercial, fishing, passenger, oil/gas, leisure.",
+  "downloadUrl": "https://datacatalogfiles.worldbank.org/ddh-published/0037580/5/DR0045406/shipdensity_global.zip",
+  "bytes": 534907276,
+  "tileTemplate": null,
+  "localPath": "data/private/shipdensity_global.zip",
+  "notes": "CC BY 4.0, so a local copy is allowed, but the global zip is hundreds of megabytes and is not committed. No XYZ/COG tile template is published on the catalog page. Cache a local copy under the 16 GB LRU later; do not put the raster in git. Corridor lines in data/shipping-lanes.json stay ESTIMATE."
 }

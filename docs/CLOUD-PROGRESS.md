@@ -16,7 +16,7 @@ Overpass: use `overpass-api.de`, `overpass.kumi.systems`, or `overpass.private.c
 | 03b `03b-noaa-bathy.md` | done | `noaaBathyWms()` → NCEI `CRM_mosaic` WMS. Not wired in `main.ts` (that file was out of scope). |
 | 04a `04a-ports-wpi.md` | done | `--go` wrote 160 NGA harbor-size L ports via the HDX public-domain shapefile. `msi.nga.mil` was HTTP 503. |
 | 04b `04b-lights-buoys.md` | done | 73 OSM `man_made=lighthouse` nodes merged with the two fixture lights (75 total). Sample bboxes only. `maps.mail.ru` removed from mirror list. |
-| 05a `05a-density-worldbank.md` | not done | |
+| 05a `05a-density-worldbank.md` | done | CC BY 4.0. Metadata only. `shipdensity_global.zip` is ~535 MB and is not in git. No XYZ template. |
 | 05b `05b-emodnet-vessel-density.md` | not done | Confirmed layer name to use: `vesseldensity_allavg` (annual average, all types) on `https://ows.emodnet-humanactivities.eu/wms`. |
 | 06a `06a-borders-natural-earth.md` | not done | |
 | 06b `06b-eez-marine-regions.md` | not done | Confirmed WMS layer `eez` (EEZ 200 NM v12) on `https://geo.vliz.be/geoserver/MarineRegions/wms`. |
@@ -46,4 +46,4 @@ Existing GLBs in `public/models/` (from the scaffold, Blender `scripts/make-ship
 
 ## Last test
 
-`npm test` and `npm run build` passed for step 04b (lights).
+`npm test` and `npm run build` passed for step 05a (density metadata).
