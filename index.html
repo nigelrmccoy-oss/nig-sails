@@ -38,11 +38,11 @@
           <div class="kpi"><span>Tiles</span><b id="mcCount">0</b></div>
           <div class="kpi"><span>Persistent storage</span><b id="mcPersist">unknown</b></div>
           <p id="mcNotice" class="sub"></p>
-          <p class="sub">GEBCO and other open tiles may be cached. Bing, Cesium ion and Google 3D Tiles are never written to this cache (HTTP headers only).</p>
+          <p class="sub">GEBCO and other open tiles may be cached (16 GB LRU). Bing, Cesium ion and Google 3D Tiles are never written to IndexedDB or an exe disk folder.</p>
           <button type="button" id="mcClear">Clear map cache</button>
           <hr />
           <h4>AIS</h4>
-          <p class="sub">Live AIS uses a local proxy that reads the key from <code>~/.config/nig-sails/aisstream.env</code> or <code>AISSTREAM_API_KEY</code>. You may also paste a key here (stored only in this browser's localStorage; never committed).</p>
+          <p class="sub">The key is optional. Preferred source is the local proxy on 127.0.0.1, which reads <code>~/.config/nig-sails/aisstream.env</code> (chmod 600), not a committed <code>.env</code>. A key pasted below stays in this browser's localStorage only (<code>nig-sails:aisstream-key</code>). It is never uploaded and never committed.</p>
           <label class="sub" for="aisKey">AISStream key (optional, local only)</label>
           <input type="password" id="aisKey" autocomplete="off" spellcheck="false" />
           <button type="button" id="aisSave">Save key locally</button>
