@@ -249,7 +249,23 @@ viewer.selectedEntityChanged.addEventListener((ent) => {
   }
   if (kind && id) {
     const c = cardFor(String(kind), String(id));
-    if (c) { opt.hidden = true; card.show(c); }
+    if (c) { opt.hidden = true; card.show(c); return; }
+    if (String(kind) === 'cable') {
+      const get = (key: string) => ent.properties?.[key]?.getValue?.();
+      const href = String(get('sourceUrl') || '');
+      if (!href.startsWith('https://')) return;
+      opt.hidden = true;
+      card.show({
+        id: String(id),
+        kind: 'cable',
+        name: String(get('name') || id),
+        summary: String(get('cableType') || get('notes') || ''),
+        sourceName: String(get('sourceName') || 'Open cable data'),
+        sourceUrl: href,
+        licence: String(get('licence') || ''),
+        estimate: get('estimate') === true,
+      });
+    }
   }
 });
 
