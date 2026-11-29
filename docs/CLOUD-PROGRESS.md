@@ -21,7 +21,7 @@ Overpass: use `overpass-api.de`, `overpass.kumi.systems`, or `overpass.private.c
 | 06a `06a-borders-natural-earth.md` | done | 110m Natural Earth, 177 countries, `name` + `iso_a3`. Also `src/geojson.d.ts` and a Vite transform so `.geojson` imports build. Not yet drawn (06b). |
 | 06b `06b-eez-marine-regions.md` | done | WMS layer `eez` (off by default). Borders draw when the GeoJSON has features. No global EEZ polygons in git. Not legal advice. |
 | 07a `07a-wrecks-wikidata.md` | done | SPARQL added 38 shipwrecks. Curated 21 kept, including Titanic. No Wikipedia prose. |
-| 07b `07b-wrecks-awois.md` | not done | |
+| 07b `07b-wrecks-awois.md` | done | AWOIS page says the service is retired. 28 named NOAA ENC harbour wrecks written. Not merged into cards yet (07c). |
 | 07c `07c-wrecks-cards.md` | not done | |
 | 08a `08a-cables-osm.md` | not done | |
 | 08b `08b-cables-emodnet.md` | not done | WMS/WFS names seen: `telecablesactual`, `powercables`. |
@@ -46,4 +46,4 @@ Existing GLBs in `public/models/` (from the scaffold, Blender `scripts/make-ship
 
 ## Last test
 
-`npm test` and `npm run build` passed for step 07a (Wikidata wrecks).
+`npm test` and `npm run build` passed for step 07b (NOAA ENC wrecks).
