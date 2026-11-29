@@ -47,3 +47,17 @@ export function densitySources(): { name: string; url: string }[] {
     { name: 'EMODnet vessel density WMS', url: ENDPOINTS.emodnetVesselDensity },
   ];
 }
+
+/**
+ * Annual average vessel density, all ship types.
+ * GetCapabilities name: vesseldensity_allavg
+ * ("Vessel Density Annual Averages - All types") on the EMODnet Human Activities WMS.
+ * Lane polylines stay ESTIMATE and are not this layer.
+ */
+export function vesselDensityWms(): { url: string; layers: string; credit: string } {
+  return {
+    url: ENDPOINTS.emodnetVesselDensity,
+    layers: 'vesseldensity_allavg',
+    credit: 'EMODnet Human Activities vessel density (CC BY 4.0)',
+  };
+}

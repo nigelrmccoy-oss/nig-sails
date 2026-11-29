@@ -10,7 +10,7 @@ import { gebcoWms, emodnetBathyWms } from './bathymetry.ts';
 import { wrecksCollection } from './wrecks.ts';
 import { cablesCollection } from './cables.ts';
 import { portsCollection } from './ports.ts';
-import { lanesCollection } from './shipping.ts';
+import { lanesCollection, vesselDensityWms } from './shipping.ts';
 import { sitesCollection } from './research.ts';
 import { webcamsCollection } from './webcams.ts';
 import { buoysCollection } from './weather.ts';
@@ -108,6 +108,11 @@ imagery.gebco.show = enabled.gebco;
 const e = emodnetBathyWms();
 imagery['emodnet-bathy'] = wms(e);
 imagery['emodnet-bathy'].show = enabled['emodnet-bathy'];
+const density = vesselDensityWms();
+if (density.layers) {
+  imagery.density = wms(density);
+  imagery.density.show = enabled.density;
+}
 
 addGeo('wrecks', wrecksCollection(), '#e3b341');
 addGeo('ports', portsCollection(), '#7fd4ff');
