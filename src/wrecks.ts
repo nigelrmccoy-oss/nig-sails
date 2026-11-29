@@ -1,5 +1,6 @@
 import type { InfoCard } from './cards.ts';
 import wrecksJson from '../data/wrecks.json' with { type: 'json' };
+import awoisJson from '../data/wrecks-awois.json' with { type: 'json' };
 import { fc, type Feature, type FeatureCollection } from './geo.ts';
 
 export type WreckRec = {
@@ -16,8 +17,38 @@ export type WreckRec = {
   estimate?: boolean;
 };
 
+function usable(w: WreckRec): boolean {
+  return !!w
+    && !!w.id
+    && !!w.sourceUrl
+    && w.sourceUrl.startsWith('https://')
+    && Number.isFinite(w.lat)
+    && Number.isFinite(w.lon)
+    && Math.abs(w.lat) <= 90
+    && Math.abs(w.lon) <= 180;
+}
+
+function normName(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/** Curated wrecks first, then NOAA ENC rows. Same name nearby is kept twice and marked CONFLICT. */
 export function allWrecks(): WreckRec[] {
-  return wrecksJson as WreckRec[];
+  const curated = (wrecksJson as WreckRec[]).filter(usable);
+  const extra: WreckRec[] = [];
+  for (const raw of awoisJson as WreckRec[]) {
+    if (!usable(raw)) continue;
+    const id = raw.id.startsWith('awois-') ? raw.id : `awois-${raw.id}`;
+    const near = curated.find((c) =>
+      normName(c.name) === normName(raw.name)
+      && Math.abs(c.lat - raw.lat) < 0.05
+      && Math.abs(c.lon - raw.lon) < 0.05);
+    const notes = near
+      ? `${raw.notes} CONFLICT: curated record ${near.id} has the same name nearby. Positions were not averaged.`
+      : raw.notes;
+    extra.push({ ...raw, id, notes });
+  }
+  return curated.concat(extra);
 }
 
 export function wrecksCollection(): FeatureCollection {

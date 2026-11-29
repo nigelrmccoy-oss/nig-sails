@@ -22,7 +22,7 @@ Overpass: use `overpass-api.de`, `overpass.kumi.systems`, or `overpass.private.c
 | 06b `06b-eez-marine-regions.md` | done | WMS layer `eez` (off by default). Borders draw when the GeoJSON has features. No global EEZ polygons in git. Not legal advice. |
 | 07a `07a-wrecks-wikidata.md` | done | SPARQL added 38 shipwrecks. Curated 21 kept, including Titanic. No Wikipedia prose. |
 | 07b `07b-wrecks-awois.md` | done | AWOIS page says the service is retired. 28 named NOAA ENC harbour wrecks written. Not merged into cards yet (07c). |
-| 07c `07c-wrecks-cards.md` | not done | |
+| 07c `07c-wrecks-cards.md` | done | `allWrecks()` concatenates curated and `awois-*` rows. Nearby same-name pairs keep both positions and say CONFLICT. |
 | 08a `08a-cables-osm.md` | not done | |
 | 08b `08b-cables-emodnet.md` | not done | WMS/WFS names seen: `telecablesactual`, `powercables`. |
 | 08c `08c-cables-layer.md` | not done | |
@@ -46,4 +46,4 @@ Existing GLBs in `public/models/` (from the scaffold, Blender `scripts/make-ship
 
 ## Last test
 
-`npm test` and `npm run build` passed for step 07b (NOAA ENC wrecks).
+`npm test` and `npm run build` passed for step 07c (wreck cards merge).
