@@ -47,6 +47,15 @@ export default defineConfig({
   },
   preview: { port: 5190, host: '127.0.0.1' },
   define: { CESIUM_BASE_URL: JSON.stringify('./cesium/') },
-  plugins: [cesiumPublic()],
+  plugins: [
+    cesiumPublic(),
+    {
+      name: 'geojson-modules',
+      transform(code, id) {
+        if (!id.split('?')[0].endsWith('.geojson')) return null;
+        return { code: `export default ${code}\n`, map: null };
+      },
+    },
+  ],
   build: { target: 'es2022', chunkSizeWarningLimit: 5000 },
 });
