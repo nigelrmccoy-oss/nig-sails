@@ -1,0 +1,49 @@
+# Nig-Sails v0.1 cloud progress
+
+Branch: `cursor/nig-sails-v01-1edd` (do not commit or push `main`). No pull request.
+
+A local queue can continue from the first step marked not done. Each step's allowed files are in `queue/v01/`. Run `npm test` and `npm run build` after a step, commit that step alone, update this file, and push the branch.
+
+Overpass: use `overpass-api.de`, `overpass.kumi.systems`, or `overpass.private.coffee` only. Do not use `maps.mail.ru` or any other Russian mirror. Do not use `http://127.0.0.1:12346` for a global bbox. Do not commit API keys.
+
+## Steps
+
+| Step | Status | Notes |
+| --- | --- | --- |
+| 01 `01-cesium-gebco-wms.md` | done | `GEBCO_LATEST` confirmed. Footer note if the WMS errors. |
+| 02 `02-cache-options-ui.md` | done | Clear reads `0 B of 16 GB`. AIS hint points at `~/.config/nig-sails/aisstream.env`. |
+| 03a `03a-emodnet-bathy.md` | done | Layer `emodnet:mean_multicolour` (European extent). Off by default. |
+| 03b `03b-noaa-bathy.md` | done | `noaaBathyWms()` → NCEI `CRM_mosaic` WMS. Not wired in `main.ts` (that file was out of scope). |
+| 04a `04a-ports-wpi.md` | done | `--go` wrote 160 NGA harbor-size L ports via the HDX public-domain shapefile. `msi.nga.mil` was HTTP 503. |
+| 04b `04b-lights-buoys.md` | in progress | Bake script and optional `character` / `rangeNm` are local, not committed. `seamark:type=lighthouse` returned no nodes; retry `man_made=lighthouse`. `maps.mail.ru` removed from `OverpassClient.ts` (uncommitted). |
+| 05a `05a-density-worldbank.md` | not done | |
+| 05b `05b-emodnet-vessel-density.md` | not done | Confirmed layer name to use: `vesseldensity_allavg` (annual average, all types) on `https://ows.emodnet-humanactivities.eu/wms`. |
+| 06a `06a-borders-natural-earth.md` | not done | |
+| 06b `06b-eez-marine-regions.md` | not done | Confirmed WMS layer `eez` (EEZ 200 NM v12) on `https://geo.vliz.be/geoserver/MarineRegions/wms`. |
+| 07a `07a-wrecks-wikidata.md` | not done | |
+| 07b `07b-wrecks-awois.md` | not done | |
+| 07c `07c-wrecks-cards.md` | not done | |
+| 08a `08a-cables-osm.md` | not done | |
+| 08b `08b-cables-emodnet.md` | not done | WMS/WFS names seen: `telecablesactual`, `powercables`. |
+| 08c `08c-cables-layer.md` | not done | |
+| 09a `09a-research-noaa.md` | not done | |
+| 09b `09b-research-soi-mbari.md` | not done | |
+| 09c `09c-research-onc-oet.md` | not done | |
+| 10 `10-webcams.md` | not done | |
+| 11a `11a-ndbc-live.md` | not done | |
+| 11b `11b-open-meteo.md` | not done | |
+| 11c `11c-currents-particles.md` | not done | |
+| 12a `12a-ais-digitraffic.md` | not done | |
+| 12b `12b-ais-kystverket.md` | not done | |
+| 12c `12c-ais-status-models.md` | not done | Do not break the 6-model test until the fleet commit updates it. |
+| 13 `13-tests-polish.md` | not done | |
+| 99 `99-v010-final-gate.md` | not done | |
+| fleet (extra) | not done | See models. |
+
+## Models
+
+Existing GLBs in `public/models/` (from the scaffold, Blender `scripts/make-ships.py`): `cargo`, `container-cosco`, `container-maersk`, `fishing`, `lpg`, `tanker`. No new fleet models yet. No placeholders yet. `docs/MODELS-TODO.md` does not exist.
+
+## Last test
+
+`npm test` and `npm run build` passed on commit `f33e6f3` (step 04a).
