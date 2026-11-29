@@ -20,7 +20,7 @@ Overpass: use `overpass-api.de`, `overpass.kumi.systems`, or `overpass.private.c
 | 05b `05b-emodnet-vessel-density.md` | done | `vesselDensityWms()` layer `vesseldensity_allavg`, off by default. ESTIMATE lanes unchanged. |
 | 06a `06a-borders-natural-earth.md` | done | 110m Natural Earth, 177 countries, `name` + `iso_a3`. Also `src/geojson.d.ts` and a Vite transform so `.geojson` imports build. Not yet drawn (06b). |
 | 06b `06b-eez-marine-regions.md` | done | WMS layer `eez` (off by default). Borders draw when the GeoJSON has features. No global EEZ polygons in git. Not legal advice. |
-| 07a `07a-wrecks-wikidata.md` | not done | |
+| 07a `07a-wrecks-wikidata.md` | done | SPARQL added 38 shipwrecks. Curated 21 kept, including Titanic. No Wikipedia prose. |
 | 07b `07b-wrecks-awois.md` | not done | |
 | 07c `07c-wrecks-cards.md` | not done | |
 | 08a `08a-cables-osm.md` | not done | |
@@ -46,4 +46,4 @@ Existing GLBs in `public/models/` (from the scaffold, Blender `scripts/make-ship
 
 ## Last test
 
-`npm test` and `npm run build` passed for step 06b (EEZ WMS and borders hook).
+`npm test` and `npm run build` passed for step 07a (Wikidata wrecks).
