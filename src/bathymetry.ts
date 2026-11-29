@@ -25,11 +25,16 @@ export function gebcoWms(): WmsLayer {
   };
 }
 
+/**
+ * GetCapabilities Name is emodnet:mean_multicolour ("Mean depth in multi colour").
+ * Published extent is European waters (about 73°W–45°E, 6°N–90°N), not a world grid.
+ * Docs: https://emodnet.ec.europa.eu/en/bathymetry
+ */
 export function emodnetBathyWms(): WmsLayer {
   return {
     id: 'emodnet-bathy',
     url: ENDPOINTS.emodnetBathyWms,
-    layers: 'mean_multicolour',
+    layers: 'emodnet:mean_multicolour',
     credit: 'EMODnet Bathymetry (CC BY 4.0)',
     enabled: false,
   };
