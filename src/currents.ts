@@ -1,5 +1,5 @@
 /** Current / weather overlay stubs. Open-Meteo Marine has no key. */
-import { openMeteoMarineUrl } from './weather.ts';
+import { fetchMarine, openMeteoMarineUrl, type MarineNow } from './weather.ts';
 import { ENDPOINTS } from './endpoints.ts';
 
 export type CurrentSample = {
@@ -23,6 +23,21 @@ export function currentSources(): { name: string; url: string }[] {
 export function sampleUrl(lat: number, lon: number): string {
   return openMeteoMarineUrl(lat, lon);
 }
+
+/** Live Open-Meteo sample. No ESTIMATE flag: the numbers came from the API. */
+export function sampleFromMarine(lat: number, lon: number, marine: MarineNow): CurrentSample | null {
+  if (marine.currentVelocityMs == null && marine.currentDirectionDeg == null) return null;
+  return {
+    lat,
+    lon,
+    speedMs: marine.currentVelocityMs,
+    dirDeg: marine.currentDirectionDeg,
+    source: 'Open-Meteo Marine',
+    estimate: false,
+  };
+}
+
+export { fetchMarine };
 
 /** Placeholder arrows at well-known current regions (ESTIMATE until live fetch). */
 export function demoCurrentArrows(): CurrentSample[] {

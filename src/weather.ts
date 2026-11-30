@@ -2,6 +2,7 @@ import type { InfoCard } from './cards.ts';
 import buoysJson from '../data/buoys.json' with { type: 'json' };
 import { ENDPOINTS } from './endpoints.ts';
 import { fc, type Feature, type FeatureCollection } from './geo.ts';
+import { cacheKey, mayPersist } from './map/MapCache.ts';
 
 export type BuoyRec = {
   id: string;
@@ -82,4 +83,42 @@ export function openMeteoMarineUrl(lat: number, lon: number): string {
     wind_speed_unit: 'kn',
   });
   return `${ENDPOINTS.openMeteoMarine}?${q.toString()}`;
+}
+
+export type MarineNow = {
+  waveHeightM?: number;
+  wavePeriodS?: number;
+  waveDirectionDeg?: number;
+  currentVelocityMs?: number;
+  currentDirectionDeg?: number;
+};
+
+const marineMem = new Map<string, { t: number; data: MarineNow }>();
+
+function numOrUndef(v: unknown): number | undefined {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+/** Open-Meteo Marine, no key. Cached in memory for 30 minutes when the URL may be persisted. Failures are not cached. */
+export async function fetchMarine(lat: number, lon: number): Promise<MarineNow> {
+  const url = openMeteoMarineUrl(lat, lon);
+  const key = cacheKey('other', url);
+  if (mayPersist(url)) {
+    const hit = marineMem.get(key);
+    if (hit && Date.now() - hit.t < 30 * 60 * 1000) return hit.data;
+  }
+  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if (!res.ok) throw new Error(`Open-Meteo ${res.status}`);
+  const json = await res.json() as { current?: Record<string, unknown> };
+  const c = json.current || {};
+  const data: MarineNow = {
+    waveHeightM: numOrUndef(c.wave_height),
+    wavePeriodS: numOrUndef(c.wave_period),
+    waveDirectionDeg: numOrUndef(c.wave_direction),
+    currentVelocityMs: numOrUndef(c.ocean_current_velocity),
+    currentDirectionDeg: numOrUndef(c.ocean_current_direction),
+  };
+  if (mayPersist(url)) marineMem.set(key, { t: Date.now(), data });
+  return data;
 }

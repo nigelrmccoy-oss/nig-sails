@@ -31,7 +31,7 @@ Overpass: use `overpass-api.de`, `overpass.kumi.systems`, or `overpass.private.c
 | 09c `09c-research-onc-oet.md` | done | `--source=onc` and `--source=oet`. `siteCard` can show optional `imageryUrl`. Wikidata queries for these hosts time out the same way as 09a/09b; fixture kept. |
 | 10 `10-webcams.md` | done | Added ONC SeaTube catalogue link. No scraped or embedded video. Harbour webcams left out. |
 | 11a `11a-ndbc-live.md` | done | `parseNdbcRealtime` plus a buoy-card refresh. Failures say “NDBC feed unavailable”. 10 minute cache when `mayPersist` allows it. |
-| 11b `11b-open-meteo.md` | not done | |
+| 11b `11b-open-meteo.md` | done | `fetchMarine` and `sampleFromMarine`. Memory cache 30 min. Demo arrows stay ESTIMATE. Not drawn yet (11c). |
 | 11c `11c-currents-particles.md` | not done | |
 | 12a `12a-ais-digitraffic.md` | not done | |
 | 12b `12b-ais-kystverket.md` | not done | |
@@ -46,4 +46,4 @@ Existing GLBs in `public/models/` (from the scaffold, Blender `scripts/make-ship
 
 ## Last test
 
-`npm test` and `npm run build` passed for step 11a (NDBC parser).
+`npm test` and `npm run build` passed for step 11b (Open-Meteo).
