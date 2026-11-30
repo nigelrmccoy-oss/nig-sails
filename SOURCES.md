@@ -6,13 +6,13 @@ Every claim in the sim should be traceable to a URL here or on the feature's inf
 
 - GEBCO compilation (public domain), WMS: https://www.gebco.net/data-products/gebco-web-services/web-map-service and https://wms.gebco.net/mapserv
 - EMODnet Bathymetry WMS (CC BY 4.0): https://ows.emodnet-bathymetry.eu/wms and https://emodnet.ec.europa.eu/en/bathymetry
-- NOAA NCEI bathymetry (US public domain): https://www.ncei.noaa.gov/maps/bathymetry/
+- NOAA NCEI bathymetry (US public domain): https://www.ncei.noaa.gov/maps/bathymetry/ and key-free WMS layer `CRM_mosaic` at https://gis.ngdc.noaa.gov/arcgis/services/DEM_mosaics/CRM_mosaic/ImageServer/WMSServer (helper only; not drawn on the globe yet)
 
 Cache GEBCO tiles under the 16 GB LRU. Never persist Bing, Cesium ion, or Google 3D Tiles.
 
 ## Nautical
 
-- World Port Index (NGA / NOAA, US public data): https://msi.nga.mil/Publications/WPI
+- World Port Index (NGA, US public data): https://msi.nga.mil/Publications/WPI — `msi.nga.mil` returned 503 during the bake, so `data/ports.json` is the harbor-size L subset of the same shapefile as redistributed public-domain/CC0 on https://data.humdata.org/dataset/world-port-index
 - OpenSeaMap seamarks and lights (ODbL, © OpenStreetMap contributors): https://www.openseamap.org/ and tiles https://t1.openseamap.org/seamark/
 - NOAA ENC / wrecks and obstructions (AWOIS): https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html
 - OSM via public Overpass (not the Ontario-only extract) for global seamarks. Local Ontario Overpass is http://127.0.0.1:12346/api/interpreter and must not be used for a global bbox.
@@ -21,11 +21,11 @@ Cache GEBCO tiles under the 16 GB LRU. Never persist Bing, Cesium ion, or Google
 
 - IMF / World Bank Global Shipping Traffic Density: https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density and https://www.imf.org/en/Topics/climate-change/ocean-and-climate
 - EMODnet Human Activities vessel density (CC BY 4.0): https://ows.emodnet-humanactivities.eu/wms
-- v0.1 corridor lines in `data/shipping-lanes.json` are **ESTIMATE** centerlines until those rasters are baked.
+- v0.1 corridor lines in `data/shipping-lanes.json` are **ESTIMATE** centerlines. The World Bank raster (`shipdensity_global.zip`, CC BY 4.0, about 535 MB) is described in `data/density-meta.json` and is not committed. The density checkbox draws EMODnet WMS layer `vesseldensity_allavg`.
 
 ## Borders and EEZ
 
-- Natural Earth admin 0 (public domain): https://www.naturalearthdata.com/ and https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries.zip
+- Natural Earth admin 0 (public domain): https://www.naturalearthdata.com/ — v0.1 uses the 110m cultural set (coastlines are coarse; that scale is an **ESTIMATE** of the shoreline) from the Natural Earth vector GeoJSON
 - Marine Regions EEZ (credit VLIZ / Marine Regions): https://www.marineregions.org/ and WMS https://geo.vliz.be/geoserver/MarineRegions/wms
 
 ## Shipwrecks
@@ -33,11 +33,11 @@ Cache GEBCO tiles under the 16 GB LRU. Never persist Bing, Cesium ion, or Google
 - Wikidata items (CC0 facts) via SPARQL: https://query.wikidata.org/sparql — example Titanic https://www.wikidata.org/wiki/Q25173
 - NOAA AWOIS / ENC wrecks (US public domain): https://nauticalcharts.noaa.gov/data/wrecks-and-obstructions.html
 - EMODnet underwater cultural heritage / wrecks where open (CC BY 4.0): https://emodnet.ec.europa.eu/en/human-activities
-- v0.1 `data/wrecks.json` is a curated fixture of well-known wrecks with source URLs. Positions marked **ESTIMATE** when the published figure is approximate.
+- v0.1 `data/wrecks.json` keeps the curated fixture and adds a capped Wikidata shipwreck query (CC0). `data/wrecks-awois.json` is named harbour-scale NOAA ENC wreck points. The AWOIS service page says AWOIS is retired and points at ENC Direct. Positions marked **ESTIMATE** only when the source says the figure is approximate. A nearby same name is kept twice and marked **CONFLICT**.
 
 ## Cables (one layer; no TeleGeography)
 
-- OSM `submarine=yes` (ODbL): public Overpass only. Ontario extract must not be used for a global bbox.
+- OSM `submarine=yes` (ODbL): public Overpass only (`overpass-api.de`, `overpass.kumi.systems`, `overpass.private.coffee`). Not `maps.mail.ru`. Not the Ontario extract. v0.1 baked a southern North Sea / Dover Strait sample.
 - EMODnet telecom / power / pipelines (CC BY 4.0): https://ows.emodnet-humanactivities.eu/geonetwork/srv/api/records/39ebe289-410b-4a5d-88a4-51bfcde538de (and sibling records listed in cable-globe research)
 - GEM pipelines (CC BY 4.0): https://github.com/GlobalEnergyMonitor/GOIT-GGIT-pipeline-routes
 - NOAA Marine Cadastre cables (US waters): https://www.fisheries.noaa.gov/inport/item/66190
@@ -50,6 +50,7 @@ Cache GEBCO tiles under the 16 GB LRU. Never persist Bing, Cesium ion, or Google
 - MBARI: https://www.mbari.org/
 - Ocean Networks Canada: https://www.oceannetworks.ca/
 - Ocean Exploration Trust / Nautilus: https://nautiluslive.org/
+- The research bake asks Wikidata for items whose official site is on those hosts and that already have coordinates. Those queries timed out, so `data/research-sites.json` is still the curated fixture (some pins are **ESTIMATE**).
 
 ## Live undersea webcams (link out; do not scrape)
 
@@ -70,7 +71,7 @@ Cache GEBCO tiles under the 16 GB LRU. Never persist Bing, Cesium ion, or Google
 
 - AISStream.io websocket (free key, via local proxy): https://aisstream.io/ and `wss://stream.aisstream.io/v0/stream`
 - Finland Digitraffic AIS (open): https://www.digitraffic.fi/en/marine-traffic/ and https://meri.digitraffic.fi/api/ais/v1/locations
-- Norway Kystverket AIS (open coastal; see operator docs): https://www.kystverket.no/en/navigation-and-monitoring/ais/
+- Norway Kystverket AIS: https://www.kystverket.no/en/navigation-and-monitoring/ais/ — that English page returned 404, and BarentsWatch requires a registered client, so the helper returns no ships.
 - Historic US AIS (not live): NOAA Marine Cadastre
 
 The AISStream key lives outside the repo (`~/.config/nig-sails/aisstream.env` or `AISSTREAM_API_KEY`). Never commit it.
@@ -81,4 +82,4 @@ The AISStream key lives outside the repo (`~/.config/nig-sails/aisstream.env` or
 
 ## Ship models
 
-Low-poly GLBs generated in Blender on nigian (`scripts/make-ships.py`). Proportions follow public type descriptions; colours are inspired by public livery palettes. No trademark logos, wordmarks, or third-party 3D models.
+Low-poly GLBs in `public/models/` from `scripts/make-ships.py` (cargo, two container colour schemes, LPG, tanker, fishing). Colours are livery-inspired. No trademark logos or wordmarks. Further hulls are tracked in `docs/CLOUD-PROGRESS.md` until a later fleet pass.

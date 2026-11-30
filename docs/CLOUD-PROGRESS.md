@@ -37,7 +37,7 @@ Overpass: use `overpass-api.de`, `overpass.kumi.systems`, or `overpass.private.c
 | 12b `12b-ais-kystverket.md` | done | `fetchKystverket()` returns `[]`. English docs URL 404; BarentsWatch needs a registered client. No invented feed URL. `fetchOpenAis` tries it after Digitraffic. |
 | 12c `12c-ais-status-models.md` | done | Extra container-line names map to the existing box model. Options copy says the key is optional and never shown. Still 6 GLBs. |
 | 13 `13-tests-polish.md` | done | Tests cover the NDBC parser, Digitraffic mapper, empty Norway helper, and a live current sample. CSS contrast and card close button. |
-| 99 `99-v010-final-gate.md` | not done | |
+| 99 `99-v010-final-gate.md` | done | README and SOURCES match the globe. Layer rail statuses updated so live / baked / stub are honest. NOAA CRM WMS is still a helper only. |
 | fleet (extra) | not done | See models. |
 
 ## Models
@@ -46,4 +46,4 @@ Existing GLBs in `public/models/` (from the scaffold, Blender `scripts/make-ship
 
 ## Last test
 
-`npm test` and `npm run build` passed for step 13 (tests and CSS).
+`npm test` and `npm run build` passed for step 99 (final gate). Fleet models are still the six scaffold GLBs.
