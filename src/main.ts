@@ -1,10 +1,10 @@
 import * as Cesium from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
-import { bindCache } from './map/MapCache.ts';
+import { bindCache, cacheKey, mayPersist } from './map/MapCache.ts';
 import { ODBL_CREDIT } from './map/OverpassClient.ts';
 import { bindOptions, readLocalAisKey } from './ui/options.ts';
 import { bindLayerRail } from './ui/layerRail.ts';
-import { bindCard } from './cards.ts';
+import { bindCard, type InfoCard } from './cards.ts';
 import { LAYERS, defaultEnabled, type LayerId } from './layers.ts';
 import { gebcoWms, emodnetBathyWms } from './bathymetry.ts';
 import { bordersCollection, eezWms } from './borders.ts';
@@ -14,7 +14,7 @@ import { portsCollection } from './ports.ts';
 import { lanesCollection, vesselDensityWms } from './shipping.ts';
 import { sitesCollection } from './research.ts';
 import { webcamsCollection } from './webcams.ts';
-import { buoysCollection } from './weather.ts';
+import { buoysCollection, ndbcCardExtras, parseNdbcRealtime } from './weather.ts';
 import { lightsCollection } from './lights.ts';
 import { cardFor } from './lookup.ts';
 import { demoShips, pickAisMode, shipCard, type AisShip } from './ais.ts';
@@ -207,6 +207,33 @@ async function startAis(): Promise<void> {
 }
 
 const card = bindCard(document.querySelector<HTMLElement>('#card')!);
+
+async function refreshBuoy(base: InfoCard): Promise<void> {
+  const url = `${ENDPOINTS.ndbcRealtime}${base.id}.txt`;
+  const fail = () => card.show({
+    ...base,
+    extra: { ...(base.extra || {}), Live: 'NDBC feed unavailable' },
+  });
+  try {
+    const key = cacheKey('other', `ndbc:${base.id}`);
+    let text = '';
+    if (mayPersist(url)) {
+      const hit = await cache.cacheGet<string>(key);
+      if (hit && hit.ageMs < 10 * 60 * 1000 && typeof hit.data === 'string') text = hit.data;
+    }
+    if (!text) {
+      const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      if (!res.ok) { fail(); return; }
+      text = await res.text();
+      if (mayPersist(url)) await cache.cachePut(key, text);
+    }
+    const row = parseNdbcRealtime(text);
+    if (!row) { fail(); return; }
+    card.show({ ...base, extra: { ...(base.extra || {}), ...ndbcCardExtras(row) } });
+  } catch {
+    fail();
+  }
+}
 const opt = document.querySelector<HTMLElement>('#options')!;
 document.querySelector('#optBtn')!.addEventListener('click', () => {
   opt.hidden = !opt.hidden;
@@ -249,7 +276,12 @@ viewer.selectedEntityChanged.addEventListener((ent) => {
   }
   if (kind && id) {
     const c = cardFor(String(kind), String(id));
-    if (c) { opt.hidden = true; card.show(c); return; }
+    if (c) {
+      opt.hidden = true;
+      card.show(c);
+      if (c.kind === 'buoy') void refreshBuoy(c);
+      return;
+    }
     if (String(kind) === 'cable') {
       const get = (key: string) => ent.properties?.[key]?.getValue?.();
       const href = String(get('sourceUrl') || '');

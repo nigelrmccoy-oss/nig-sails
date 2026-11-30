@@ -40,6 +40,40 @@ export function buoyCardById(id: string): InfoCard | undefined {
   return b ? buoyCard(b) : undefined;
 }
 
+const NDBC_MISSING = /^(MM|9999(?:\.0+)?|999(?:\.0+)?|99(?:\.0+)?)$/;
+
+/** Parse an NDBC realtime2 text table. Returns the latest row, skipping missing values. */
+export function parseNdbcRealtime(text: string): Record<string, string> | null {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('##'));
+  const headerIdx = lines.findIndex((l) => /\b(WSPD|WVHT|WTMP|PRES)\b/.test(l));
+  if (headerIdx < 0) return null;
+  const headers = lines[headerIdx].replace(/^#/, '').trim().split(/\s+/);
+  const data = lines.slice(headerIdx + 1).filter((l) => /^\d/.test(l));
+  const last = data[data.length - 1];
+  if (!last) return null;
+  const cols = last.trim().split(/\s+/);
+  const out: Record<string, string> = {};
+  headers.forEach((h, i) => {
+    const v = cols[i];
+    if (!v || NDBC_MISSING.test(v)) return;
+    out[h] = v;
+  });
+  return Object.keys(out).length ? out : null;
+}
+
+/** A few latest fields for a buoy card. Units follow the NDBC realtime2 header. */
+export function ndbcCardExtras(row: Record<string, string>): Record<string, string> {
+  const extra: Record<string, string> = {};
+  if (row.WSPD) extra.Wind = `${row.WSPD} m/s${row.WDIR ? ` from ${row.WDIR}°` : ''}`;
+  if (row.GST) extra.Gust = `${row.GST} m/s`;
+  if (row.WVHT) extra['Wave height'] = `${row.WVHT} m`;
+  if (row.DPD) extra['Dominant period'] = `${row.DPD} s`;
+  if (row.PRES) extra.Pressure = `${row.PRES} hPa`;
+  if (row.ATMP) extra['Air temp'] = `${row.ATMP} °C`;
+  if (row.WTMP) extra['Water temp'] = `${row.WTMP} °C`;
+  return extra;
+}
+
 export function openMeteoMarineUrl(lat: number, lon: number): string {
   const q = new URLSearchParams({
     latitude: String(lat),
