@@ -38,6 +38,10 @@ export function bindOptions(
     persistEl.textContent = p === true ? 'granted' : p === false ? 'not granted' : 'unknown';
     noticeEl.textContent = s.notice || cacheNotice || '';
     if (keyInput) keyInput.value = localStorage.getItem(AIS_KEY_STORAGE) ? '********' : '';
+    const hint = [...root.querySelectorAll('p.sub')].find((p) => /localStorage|aisstream\.env/i.test(p.textContent || ''));
+    if (hint) {
+      hint.textContent = 'The key is optional. Preferred source is the local proxy reading ~/.config/nig-sails/aisstream.env (chmod 600). A key pasted here stays in this browser only. It is never uploaded and never committed. This field shows asterisks and does not reveal the secret.';
+    }
   }
 
   clearBtn.addEventListener('click', async () => {

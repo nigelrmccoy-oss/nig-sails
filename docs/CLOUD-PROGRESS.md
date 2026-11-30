@@ -35,7 +35,7 @@ Overpass: use `overpass-api.de`, `overpass.kumi.systems`, or `overpass.private.c
 | 11c `11c-currents-particles.md` | done | Static Open-Meteo arrows around the camera (5 points, debounced). Particles were not used. Demo ESTIMATE arrows remain. |
 | 12a `12a-ais-digitraffic.md` | done | When the proxy is down, `fetchOpenAis` loads Digitraffic (gzip, 150-ship cap) and refreshes every 60s. DEMO ships stay. |
 | 12b `12b-ais-kystverket.md` | done | `fetchKystverket()` returns `[]`. English docs URL 404; BarentsWatch needs a registered client. No invented feed URL. `fetchOpenAis` tries it after Digitraffic. |
-| 12c `12c-ais-status-models.md` | not done | Do not break the 6-model test until the fleet commit updates it. |
+| 12c `12c-ais-status-models.md` | done | Extra container-line names map to the existing box model. Options copy says the key is optional and never shown. Still 6 GLBs. |
 | 13 `13-tests-polish.md` | not done | |
 | 99 `99-v010-final-gate.md` | not done | |
 | fleet (extra) | not done | See models. |
@@ -46,4 +46,4 @@ Existing GLBs in `public/models/` (from the scaffold, Blender `scripts/make-ship
 
 ## Last test
 
-`npm test` and `npm run build` passed for step 12b (Kystverket stub).
+`npm test` and `npm run build` passed for step 12c (AIS copy and name matches).

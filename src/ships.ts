@@ -27,6 +27,7 @@ export function modelForAis(type: number | null | undefined, name?: string): Shi
   if (type != null && type >= 80 && type < 90) return 'tanker';
   if (/\bMAERSK\b/.test(n)) return 'container-maersk';
   if (/\bCOSCO\b/.test(n)) return 'container-cosco';
+  if (/\b(EVERGREEN|MSC|HMM|HAPAG|CMA\s*CGM)\b/.test(n)) return 'container-cosco';
   if (BOX.test(n)) return 'container-cosco';
   if (type != null && type >= 70 && type < 80 && BOX.test(n)) return 'container-cosco';
   return 'cargo';
