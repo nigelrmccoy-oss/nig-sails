@@ -7,18 +7,29 @@ import { modelForAis, SHIP_MODELS } from '../src/ships.ts';
 import { allWrecks, wreckCard, wrecksCollection } from '../src/wrecks.ts';
 import { allCables, cableCard } from '../src/cables.ts';
 import { allPorts, portCard } from '../src/ports.ts';
-import { demoShips, parseAisStreamMessage, pickAisMode, shipCard } from '../src/ais.ts';
+import { demoShips, fetchKystverket, parseAisStreamMessage, parseDigitrafficLocations, pickAisMode, shipCard } from '../src/ais.ts';
 import { cardRows } from '../src/cards.ts';
 import { isForbiddenSource, ENDPOINTS } from '../src/endpoints.ts';
 import { densitySources } from '../src/shipping.ts';
-import { openMeteoMarineUrl } from '../src/weather.ts';
+import { ndbcCardExtras, openMeteoMarineUrl, parseNdbcRealtime } from '../src/weather.ts';
 import { allWebcams } from '../src/webcams.ts';
 import { allSites } from '../src/research.ts';
+import { sampleFromMarine } from '../src/currents.ts';
 
 let failed = 0;
-function check(name: string, fn: () => void): void {
-  try { fn(); console.log('ok', name); }
-  catch (e) { failed++; console.error('FAIL', name, e); }
+const pending: Promise<void>[] = [];
+function check(name: string, fn: () => void | Promise<void>): void {
+  try {
+    const result = fn();
+    if (result && typeof (result as Promise<void>).then === 'function') {
+      pending.push((result as Promise<void>).then(
+        () => { console.log('ok', name); },
+        (e) => { failed++; console.error('FAIL', name, e); },
+      ));
+      return;
+    }
+    console.log('ok', name);
+  } catch (e) { failed++; console.error('FAIL', name, e); }
 }
 
 check('cache rules', () => {
@@ -131,5 +142,47 @@ check('gitignore and env example do not contain a real key', () => {
   assert.equal(existsSync(new URL('../.env', import.meta.url)), false);
 });
 
+check('NDBC parser skips missing values', () => {
+  const text = [
+    '#YY  MM DD hh mm WDIR WSPD GST WVHT DPD PRES ATMP WTMP',
+    '#yr  mo dy hr mn degT m/s  m/s m   sec hPa  degC degC',
+    '2024 01 02 03 40 999 5.0 MM 1.2 8 1013.0 12.0 99.0',
+  ].join('\n');
+  const row = parseNdbcRealtime(text);
+  assert.ok(row);
+  assert.equal(row!.WSPD, '5.0');
+  assert.equal(row!.WDIR, undefined);
+  assert.equal(row!.GST, undefined);
+  assert.equal(row!.WTMP, undefined);
+  const extra = ndbcCardExtras(row!);
+  assert.match(extra.Wind, /5\.0 m\/s/);
+  assert.equal(extra['Water temp'], undefined);
+});
+
+check('Digitraffic parser and empty Norway helper', () => {
+  const ships = parseDigitrafficLocations({
+    features: [{
+      mmsi: 230000001,
+      geometry: { type: 'Point', coordinates: [24.9, 60.1] },
+      properties: { mmsi: 230000001, sog: 8, cog: 90, heading: 90 },
+    }],
+  }, [{ mmsi: 230000001, name: 'KIHNU', shipType: 60 }]);
+  assert.equal(ships.length, 1);
+  assert.equal(ships[0]!.demo, false);
+  assert.equal(ships[0]!.name, 'KIHNU');
+  assert.equal(ships[0]!.model, 'cargo');
+  return fetchKystverket().then((rows) => { assert.deepEqual(rows, []); });
+});
+
+check('live marine sample is not an ESTIMATE', () => {
+  const s = sampleFromMarine(10, 20, { currentVelocityMs: 0.4, currentDirectionDeg: 90 });
+  assert.ok(s);
+  assert.equal(s!.estimate, false);
+  assert.equal(s!.source, 'Open-Meteo Marine');
+  assert.equal(isForbiddenSource('https://maps.apple.com/place'), true);
+  assert.equal(isForbiddenSource('https://example.com/streetview/pano'), true);
+});
+
+await Promise.all(pending);
 if (failed) { console.error(`${failed} failed`); process.exit(1); }
 console.log('all tests passed');
