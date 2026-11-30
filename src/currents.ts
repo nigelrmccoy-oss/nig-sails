@@ -39,6 +39,29 @@ export function sampleFromMarine(lat: number, lon: number, marine: MarineNow): C
 
 export { fetchMarine };
 
+/** Five points around a camera fix. Cap so we do not hammer Open-Meteo. */
+export function viewSamplePoints(lat: number, lon: number): { lat: number; lon: number }[] {
+  const step = 3;
+  return [
+    { lat, lon },
+    { lat: lat + step, lon },
+    { lat: lat - step, lon },
+    { lat, lon: lon + step },
+    { lat, lon: lon - step },
+  ].filter((p) => Math.abs(p.lat) <= 80 && Math.abs(p.lon) <= 180);
+}
+
+/** Static arrow, not a particle system. Direction is degrees clockwise from north (where the water goes). */
+export function arrowSegment(s: CurrentSample): [number, number][] | null {
+  if (s.dirDeg == null || !Number.isFinite(s.dirDeg)) return null;
+  const rad = (s.dirDeg * Math.PI) / 180;
+  const km = 60;
+  const dLat = (km / 111) * Math.cos(rad);
+  const cosLat = Math.cos((s.lat * Math.PI) / 180) || 1;
+  const dLon = (km / (111 * cosLat)) * Math.sin(rad);
+  return [[s.lon, s.lat], [s.lon + dLon, s.lat + dLat]];
+}
+
 /** Placeholder arrows at well-known current regions (ESTIMATE until live fetch). */
 export function demoCurrentArrows(): CurrentSample[] {
   return [

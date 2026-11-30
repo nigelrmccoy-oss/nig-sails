@@ -19,7 +19,7 @@ import { lightsCollection } from './lights.ts';
 import { cardFor } from './lookup.ts';
 import { demoShips, pickAisMode, shipCard, type AisShip } from './ais.ts';
 import { modelUrl } from './ships.ts';
-import { demoCurrentArrows } from './currents.ts';
+import { arrowSegment, demoCurrentArrows, fetchMarine, sampleFromMarine, viewSamplePoints } from './currents.ts';
 import { ENDPOINTS } from './endpoints.ts';
 
 const cache = bindCache('nig-sails-map');
@@ -141,6 +141,43 @@ for (const a of demoCurrentArrows()) {
 sources.currents = currentDs as unknown as Cesium.GeoJsonDataSource;
 if (enabled.currents) void viewer.dataSources.add(currentDs);
 
+// Static arrows (not particles): a handful of Open-Meteo samples, demo arrows if that fails.
+const liveCurrents = new Cesium.CustomDataSource('currents-live');
+let currentTimer = 0;
+async function refreshLiveCurrents(): Promise<void> {
+  if (!enabled.currents) return;
+  const carto = viewer.camera.positionCartographic;
+  const lat = Cesium.Math.toDegrees(carto.latitude);
+  const lon = Cesium.Math.toDegrees(carto.longitude);
+  liveCurrents.entities.removeAll();
+  const jobs = viewSamplePoints(lat, lon).map(async (p) => {
+    try {
+      const marine = await fetchMarine(p.lat, p.lon);
+      const sample = sampleFromMarine(p.lat, p.lon, marine);
+      const seg = sample ? arrowSegment(sample) : null;
+      if (!sample || !seg) return;
+      liveCurrents.entities.add({
+        name: sample.source,
+        polyline: {
+          positions: Cesium.Cartesian3.fromDegreesArray(seg.flat()),
+          width: 3,
+          material: Cesium.Color.CYAN,
+        },
+      });
+    } catch { /* demo arrows in currentDs remain */ }
+  });
+  await Promise.all(jobs);
+  if (enabled.currents && !viewer.dataSources.contains(liveCurrents)) {
+    await viewer.dataSources.add(liveCurrents);
+  }
+  viewer.scene.requestRender();
+}
+viewer.camera.moveEnd.addEventListener(() => {
+  if (!enabled.currents) return;
+  window.clearTimeout(currentTimer);
+  currentTimer = window.setTimeout(() => { void refreshLiveCurrents(); }, 800);
+});
+
 async function placeShip(s: AisShip): Promise<void> {
   const pos = Cesium.Cartesian3.fromDegrees(s.lon, s.lat, 20);
   const heading = Cesium.Math.toRadians(-(s.heading ?? s.cog ?? 0));
@@ -249,6 +286,11 @@ function setLayer(id: LayerId, on: boolean): void {
     const has = viewer.dataSources.contains(ds);
     if (on && !has) void viewer.dataSources.add(ds);
     if (!on && has) viewer.dataSources.remove(ds, false);
+  }
+  if (id === 'currents') {
+    const hasLive = viewer.dataSources.contains(liveCurrents);
+    if (on && !hasLive) void refreshLiveCurrents();
+    if (!on && hasLive) viewer.dataSources.remove(liveCurrents, false);
   }
   if (id === 'ais') {
     if (on) { for (const s of ships) void placeShip(s); }
