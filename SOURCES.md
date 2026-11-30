@@ -82,4 +82,4 @@ The AISStream key lives outside the repo (`~/.config/nig-sails/aisstream.env` or
 
 ## Ship models
 
-Low-poly GLBs in `public/models/` from `scripts/make-ships.py` (cargo, two container colour schemes, LPG, tanker, fishing). Colours are livery-inspired. No trademark logos or wordmarks. Further hulls are tracked in `docs/CLOUD-PROGRESS.md` until a later fleet pass.
+Low-poly GLBs: the original six (`cargo`, `container-cosco`, `container-maersk`, `fishing`, `lpg`, `tanker`) come from `scripts/make-ships.py`. The extra hulls (tugs, pilot, ferry, laker, icebreaker, research, cruise, sailboat, heritage liners, and warship classes) are procedural placeholders from `tools/make-fleet-glb.mjs`. No third-party mesh was downloaded. Colours are flat and have no logos or wordmarks. Rebuild notes and real lengths are in `docs/MODELS-TODO.md`. Heritage items are labelled HERITAGE and are not live AIS.

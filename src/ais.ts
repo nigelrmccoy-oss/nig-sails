@@ -17,6 +17,9 @@ export type AisShip = {
   shipType?: number;
   model: ShipModelId;
   demo: boolean;
+  /** Heritage or museum model. Never presented as live AIS. */
+  heritage?: boolean;
+  heritageSource?: string;
 };
 
 export const AIS_KEY_STORAGE = 'nig-sails:aisstream-key';
@@ -29,6 +32,20 @@ export function demoShips(): AisShip[] {
     { id: 'demo-tanker', name: 'DEMO OIL TANKER', lat: 29.0, lon: 48.2, type: 80, cog: 140 },
     { id: 'demo-fish', name: 'DEMO FISHING VESSEL', lat: 47.6, lon: -52.7, type: 30, cog: 80 },
     { id: 'demo-cargo', name: 'DEMO CARGO SHIP', lat: 35.1, lon: 129.05, type: 70, cog: 200 },
+    { id: 'demo-htug', name: 'DEMO HARBOUR TUG', lat: 51.9, lon: 4.4, type: 52, cog: 20 },
+    { id: 'demo-otug', name: 'DEMO OCEAN TUG', lat: 36.9, lon: -76.2, type: 52, cog: 80 },
+    { id: 'demo-pilot', name: 'DEMO PILOT BOAT', lat: 51.5, lon: 0.7, type: 50, cog: 190 },
+    { id: 'demo-ferry', name: 'DEMO FERRY', lat: 53.4, lon: -3.0, type: 60, cog: 270 },
+    { id: 'demo-laker', name: 'DEMO LAKER', lat: 42.3, lon: -83.0, type: 70, cog: 40 },
+    { id: 'demo-ice', name: 'DEMO ICEBREAKER', lat: 60.1, lon: 24.9, type: 70, cog: 10 },
+    { id: 'demo-research', name: 'DEMO RESEARCH VESSEL', lat: 36.6, lon: -122.2, type: 70, cog: 300 },
+    { id: 'demo-cruise', name: 'DEMO CRUISE SHIP', lat: 25.8, lon: -80.1, type: 60, cog: 90 },
+    { id: 'demo-sail', name: 'DEMO SAILBOAT', lat: 41.4, lon: -71.3, type: 36, cog: 200 },
+    { id: 'demo-warship', name: 'DEMO WARSHIP', lat: 32.6, lon: -117.2, type: 35, cog: 270 },
+    { id: 'demo-carrier', name: 'DEMO NIMITZ CARRIER', lat: 36.95, lon: -76.35, type: 70, cog: 180 },
+    { id: 'demo-burke', name: 'DEMO BURKE DESTROYER', lat: 32.7, lon: -117.3, type: 70, cog: 90 },
+    { id: 'demo-tico', name: 'DEMO TICONDEROGA', lat: 36.85, lon: -76.3, type: 70, cog: 0 },
+    { id: 'demo-wasp', name: 'DEMO WASP', lat: 21.35, lon: -157.9, type: 70, cog: 45 },
   ];
   return seeds.map((s) => ({
     id: s.id,
@@ -44,6 +61,32 @@ export function demoShips(): AisShip[] {
   }));
 }
 
+/** Museum ships and wrecks. Labelled HERITAGE. Not live AIS and not in demoShips(). */
+export function heritageFleet(): AisShip[] {
+  const seeds: { id: string; name: string; lat: number; lon: number; modelName: string; source: string; note: string }[] = [
+    { id: 'heritage-titanic', name: 'HERITAGE RMS Titanic', lat: 41.7325, lon: -49.9469, modelName: 'TITANIC', source: 'https://www.wikidata.org/wiki/Q25173', note: 'Wreck site from the curated fixture. Not live AIS.' },
+    { id: 'heritage-lusitania', name: 'HERITAGE RMS Lusitania', lat: 51.419, lon: -8.547, modelName: 'LUSITANIA', source: 'https://www.wikidata.org/wiki/Q190726', note: 'Wreck off the Old Head of Kinsale, same point as the wreck fixture. Not live AIS.' },
+    { id: 'heritage-queen-mary', name: 'HERITAGE Queen Mary', lat: 33.7525, lon: -118.1897, modelName: 'QUEEN MARY', source: 'https://www.queenmary.com/', note: 'Hotel ship at Long Beach. Berth pin rounded to the harbour, not a survey. ESTIMATE. Not live AIS.' },
+    { id: 'heritage-america', name: 'HERITAGE SS America', lat: 28.355, lon: -14.161, modelName: 'SS AMERICA', source: 'https://en.wikipedia.org/wiki/SS_America_(1939)', note: 'American Star wreck at Playa de Garcey, Fuerteventura. Pin rounded. ESTIMATE. Not live AIS.' },
+    { id: 'heritage-qe2', name: 'HERITAGE Queen Elizabeth 2', lat: 25.265, lon: 55.293, modelName: 'QE2', source: 'https://www.queenelizabeth2.com/', note: 'Hotel ship at Mina Rashid, Dubai. Berth pin rounded. ESTIMATE. Not live AIS.' },
+    { id: 'heritage-qm2', name: 'HERITAGE Queen Mary 2', lat: 50.899, lon: -1.404, modelName: 'QM2', source: 'https://www.cunard.com/', note: 'Demo liner pin at Southampton, not a live AIS position. ESTIMATE. Not live AIS.' },
+    { id: 'heritage-missouri', name: 'HERITAGE USS Missouri', lat: 21.3622, lon: -157.953, modelName: 'MISSOURI', source: 'https://ussmissouri.org/', note: 'Iowa-class museum ship at Pearl Harbor. Berth pin rounded. ESTIMATE. Not live AIS.' },
+  ];
+  return seeds.map((s) => ({
+    id: s.id,
+    name: s.name,
+    lat: s.lat,
+    lon: s.lon,
+    cog: 0,
+    sog: 0,
+    heading: 0,
+    model: modelForAis(undefined, s.modelName),
+    demo: true,
+    heritage: true,
+    heritageSource: s.source,
+  }));
+}
+
 export function shipCard(s: AisShip): InfoCard {
   return {
     id: s.id,
@@ -51,10 +94,12 @@ export function shipCard(s: AisShip): InfoCard {
     name: s.name,
     lat: s.lat,
     lon: s.lon,
-    summary: s.demo ? 'DEMO vessel (not live AIS).' : 'Live AIS position.',
-    sourceName: s.demo ? 'Nig-Sails demo fleet' : 'AIS (see mode)',
-    sourceUrl: s.demo ? 'https://github.com/nigelrmccoy-oss/nig-sails' : ENDPOINTS.digitrafficDocs,
-    licence: s.demo ? 'MIT (demo)' : 'See source operator licence',
+    summary: s.heritage
+      ? 'HERITAGE model. Not live AIS.'
+      : s.demo ? 'DEMO vessel (not live AIS).' : 'Live AIS position.',
+    sourceName: s.heritage ? 'Heritage / museum pin' : s.demo ? 'Nig-Sails demo fleet' : 'AIS (see mode)',
+    sourceUrl: s.heritageSource || (s.demo ? 'https://github.com/nigelrmccoy-oss/nig-sails' : ENDPOINTS.digitrafficDocs),
+    licence: s.heritage ? 'Placeholder model; see SOURCES.md' : s.demo ? 'MIT (demo)' : 'See source operator licence',
     extra: {
       MMSI: s.mmsi || '—',
       Model: s.model,

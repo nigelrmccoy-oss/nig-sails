@@ -17,7 +17,7 @@ import { webcamsCollection } from './webcams.ts';
 import { buoysCollection, ndbcCardExtras, parseNdbcRealtime } from './weather.ts';
 import { lightsCollection } from './lights.ts';
 import { cardFor } from './lookup.ts';
-import { demoShips, fetchOpenAis, pickAisMode, shipCard, type AisShip } from './ais.ts';
+import { demoShips, fetchOpenAis, heritageFleet, pickAisMode, shipCard, type AisShip } from './ais.ts';
 import { modelUrl } from './ships.ts';
 import { arrowSegment, demoCurrentArrows, fetchMarine, sampleFromMarine, viewSamplePoints } from './currents.ts';
 import { ENDPOINTS } from './endpoints.ts';
@@ -226,7 +226,7 @@ async function startAis(): Promise<void> {
   for (const ent of shipEntities.values()) viewer.entities.remove(ent);
   shipEntities.clear();
   ships.length = 0;
-  for (const s of demoShips()) {
+  for (const s of [...demoShips(), ...heritageFleet()]) {
     ships.push(s);
     if (enabled.ais) await placeShip(s);
   }

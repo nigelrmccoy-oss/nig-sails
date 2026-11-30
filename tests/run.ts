@@ -7,7 +7,7 @@ import { modelForAis, SHIP_MODELS } from '../src/ships.ts';
 import { allWrecks, wreckCard, wrecksCollection } from '../src/wrecks.ts';
 import { allCables, cableCard } from '../src/cables.ts';
 import { allPorts, portCard } from '../src/ports.ts';
-import { demoShips, fetchKystverket, parseAisStreamMessage, parseDigitrafficLocations, pickAisMode, shipCard } from '../src/ais.ts';
+import { demoShips, fetchKystverket, heritageFleet, parseAisStreamMessage, parseDigitrafficLocations, pickAisMode, shipCard } from '../src/ais.ts';
 import { cardRows } from '../src/cards.ts';
 import { isForbiddenSource, ENDPOINTS } from '../src/endpoints.ts';
 import { densitySources } from '../src/shipping.ts';
@@ -60,7 +60,28 @@ check('ship model mapping', () => {
   assert.equal(modelForAis(70, 'DEMO MAERSK BOX'), 'container-maersk');
   assert.equal(modelForAis(70, 'DEMO COSCO BOX'), 'container-cosco');
   assert.equal(modelForAis(70, 'DEMO CARGO SHIP'), 'cargo');
-  assert.equal(Object.keys(SHIP_MODELS).length, 6);
+  assert.equal(modelForAis(35, 'ANY NAME'), 'warship');
+  assert.equal(modelForAis(36, 'DEMO SAILBOAT'), 'sailboat');
+  assert.equal(modelForAis(52, 'DEMO HARBOUR TUG'), 'harbour-tug');
+  assert.equal(modelForAis(52, 'DEMO OCEAN TUG'), 'ocean-tug');
+  assert.equal(modelForAis(50, 'DEMO PILOT BOAT'), 'pilot');
+  assert.equal(modelForAis(60, 'DEMO FERRY'), 'ferry');
+  assert.equal(modelForAis(60, 'DEMO CRUISE SHIP'), 'cruise');
+  assert.equal(modelForAis(70, 'DEMO LAKER'), 'laker');
+  assert.equal(modelForAis(70, 'DEMO ICEBREAKER'), 'icebreaker');
+  assert.equal(modelForAis(70, 'DEMO RESEARCH VESSEL'), 'research');
+  assert.equal(modelForAis(undefined, 'TITANIC'), 'titanic');
+  assert.equal(modelForAis(undefined, 'QUEEN MARY 2'), 'qm2');
+  assert.equal(modelForAis(undefined, 'QUEEN MARY'), 'queen-mary');
+  assert.equal(modelForAis(undefined, 'SS AMERICA'), 'america');
+  assert.equal(modelForAis(undefined, 'LUSITANIA'), 'lusitania');
+  assert.equal(modelForAis(undefined, 'QE2'), 'qe2');
+  assert.equal(modelForAis(undefined, 'MISSOURI'), 'iowa');
+  assert.equal(modelForAis(70, 'DEMO NIMITZ CARRIER'), 'carrier');
+  assert.equal(modelForAis(70, 'DEMO BURKE DESTROYER'), 'burke');
+  assert.equal(modelForAis(70, 'DEMO TICONDEROGA'), 'ticonderoga');
+  assert.equal(modelForAis(70, 'DEMO WASP'), 'wasp');
+  assert.equal(Object.keys(SHIP_MODELS).length, 27);
 });
 
 check('demo ships are labelled DEMO and mapped', () => {
@@ -73,6 +94,26 @@ check('demo ships are labelled DEMO and mapped', () => {
     assert.equal(c.kind, 'ship');
     assert.match(c.summary || '', /DEMO/);
     assert.ok(cardRows(c).some((r) => r.key === 'Source' && r.href));
+  }
+});
+
+check('heritage fleet is not live AIS', () => {
+  const hs = heritageFleet();
+  assert.ok(hs.length >= 6);
+  for (const s of hs) {
+    assert.equal(s.heritage, true);
+    assert.equal(s.demo, true);
+    assert.match(s.name, /HERITAGE/);
+    assert.doesNotMatch(s.name, /\bAIS\b/);
+    const c = shipCard(s);
+    assert.match(c.summary || '', /Not live AIS/);
+    assert.doesNotMatch(c.summary || '', /Live AIS position/);
+    assert.ok(c.sourceUrl.startsWith('https://'));
+    assert.ok(SHIP_MODELS[s.model]);
+  }
+  const ids = new Set(hs.map((s) => s.model));
+  for (const id of ['titanic', 'queen-mary', 'america', 'qm2', 'lusitania', 'qe2', 'iowa'] as const) {
+    assert.ok(ids.has(id));
   }
 });
 
@@ -166,7 +207,7 @@ check('Digitraffic parser and empty Norway helper', () => {
       geometry: { type: 'Point', coordinates: [24.9, 60.1] },
       properties: { mmsi: 230000001, sog: 8, cog: 90, heading: 90 },
     }],
-  }, [{ mmsi: 230000001, name: 'KIHNU', shipType: 60 }]);
+  }, [{ mmsi: 230000001, name: 'KIHNU', shipType: 70 }]);
   assert.equal(ships.length, 1);
   assert.equal(ships[0]!.demo, false);
   assert.equal(ships[0]!.name, 'KIHNU');

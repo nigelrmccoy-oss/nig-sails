@@ -4,7 +4,7 @@ Unofficial Google Earth–style nautical globe. Vite + TypeScript + CesiumJS.
 
 Not affiliated with IMO, IHO, NOAA, Maersk, COSCO, or any carrier. Open and public data only. **No TeleGeography, Street View, or Apple Maps.**
 
-v0.1 shows a Cesium globe with GEBCO and EMODnet bathymetry WMS, an EMODnet vessel-density WMS, Marine Regions EEZ, Natural Earth 110m borders, baked ports (NGA large harbours), OSM lighthouses, wrecks, research sites, webcams, and buoys. Historic cables and corridor centerlines are **ESTIMATE**. OSM and EMODnet cable samples are separate and not estimates. NOAA coastal bathymetry has a WMS helper that is not drawn yet. Live AIS uses a local proxy when a key is configured, otherwise Finland Digitraffic plus labelled **DEMO** ships. Norway's feed is not wired: no key-free URL was confirmed.
+v0.1 shows a Cesium globe with GEBCO and EMODnet bathymetry WMS, an EMODnet vessel-density WMS, Marine Regions EEZ, Natural Earth 110m borders, baked ports (NGA large harbours), OSM lighthouses, wrecks, research sites, webcams, and buoys. Historic cables and corridor centerlines are **ESTIMATE**. OSM and EMODnet cable samples are separate and not estimates. NOAA coastal bathymetry has a WMS helper that is not drawn yet. Live AIS uses a local proxy when a key is configured, otherwise Finland Digitraffic plus labelled **DEMO** ships. Heritage liners and museum ships are labelled **HERITAGE** and are not live AIS. Norway's feed is not wired: no key-free URL was confirmed. Extra hulls are placeholders (`docs/MODELS-TODO.md`).
 
 ## Why CesiumJS
 
