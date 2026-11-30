@@ -13,6 +13,8 @@ export type SiteRec = {
   sourceName: string;
   sourceUrl: string;
   licence: string;
+  /** Optional public imagery or expedition page. Cards still require sourceUrl. */
+  imageryUrl?: string;
 };
 
 export function allSites(): SiteRec[] {
@@ -31,7 +33,8 @@ export function sitesCollection(): FeatureCollection {
 export function siteCard(s: SiteRec): InfoCard {
   return {
     id: s.id, kind: 'site', name: s.name, date: s.year, summary: s.notes, lat: s.lat, lon: s.lon,
-    sourceName: s.sourceName, sourceUrl: s.sourceUrl, licence: s.licence, extra: { Org: s.org },
+    sourceName: s.sourceName, sourceUrl: s.sourceUrl, licence: s.licence,
+    extra: s.imageryUrl ? { Org: s.org, Imagery: s.imageryUrl } : { Org: s.org },
   };
 }
 

@@ -6,7 +6,7 @@
  * are merged by id. Existing fixture rows are never dropped.
  * A failed query leaves data/research-sites.json unchanged.
  * --source=soi and --source=mbari (or --source=soi-mbari) use the same rule.
- * --source=onc and --source=oet are added in the next step.
+ * --source=onc (oceannetworks.ca) and --source=oet (nautiluslive.org) use the same rule.
  */
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 
@@ -33,6 +33,18 @@ const SOURCES = {
     org: 'MBARI',
     sourceName: 'MBARI',
     licence: 'link out; MBARI site terms; coordinates are CC0 Wikidata facts',
+  },
+  onc: {
+    host: 'oceannetworks.ca',
+    org: 'Ocean Networks Canada',
+    sourceName: 'Ocean Networks Canada',
+    licence: 'link out; ONC terms; coordinates are CC0 Wikidata facts',
+  },
+  oet: {
+    host: 'nautiluslive.org',
+    org: 'Ocean Exploration Trust',
+    sourceName: 'Nautilus Live',
+    licence: 'link out; OET terms; coordinates are CC0 Wikidata facts',
   },
 };
 
