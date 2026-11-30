@@ -50,4 +50,4 @@ Placeholders (procedural, `tools/make-fleet-glb.mjs`, listed in `docs/MODELS-TOD
 
 ## Last test
 
-`npm test` and `npm run build` should be re-run after the fleet commit. Placeholders are in `public/models/`.
+`npm test` and `npm run build` passed after the fleet commit (`e17282c`). Placeholders are in `public/models/`. Nothing in `queue/v01/` remains.
