@@ -28,6 +28,19 @@
     "sourceName": "NOAA Ocean Exploration",
     "sourceUrl": "https://oceanexplorer.noaa.gov/okeanos/media/exstream/exstream.html",
     "licence": "US public domain page; stream terms on site",
-    "estimate": true
+    "estimate": true,
+    "status": "seasonal"
+  },
+  {
+    "id": "onc-seatube-catalogue",
+    "name": "ONC SeaTube",
+    "lat": 48.65,
+    "lon": -126.85,
+    "notes": "Public SeaTube catalogue of ONC observatory video. Pin is the NEPTUNE region, not a camera lens. ESTIMATE. Link out; the stream is not embedded.",
+    "sourceName": "Ocean Networks Canada",
+    "sourceUrl": "https://data.oceannetworks.ca/SeaTube",
+    "licence": "link out; ONC terms",
+    "estimate": true,
+    "status": "unknown"
   }
 ]

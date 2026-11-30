@@ -29,7 +29,7 @@ Overpass: use `overpass-api.de`, `overpass.kumi.systems`, or `overpass.private.c
 | 09a `09a-research-noaa.md` | done | `--go --source=noaa` queries Wikidata for oceanexplorer.noaa.gov items with coordinates. The query timed out on 2026-11-29; fixture was not rewritten. |
 | 09b `09b-research-soi-mbari.md` | done | `--source=soi`, `--source=mbari`, and `--source=soi-mbari`. Both Wikidata queries timed out; the eastern Pacific SOI pin was left in place. |
 | 09c `09c-research-onc-oet.md` | done | `--source=onc` and `--source=oet`. `siteCard` can show optional `imageryUrl`. Wikidata queries for these hosts time out the same way as 09a/09b; fixture kept. |
-| 10 `10-webcams.md` | not done | |
+| 10 `10-webcams.md` | done | Added ONC SeaTube catalogue link. No scraped or embedded video. Harbour webcams left out. |
 | 11a `11a-ndbc-live.md` | not done | |
 | 11b `11b-open-meteo.md` | not done | |
 | 11c `11c-currents-particles.md` | not done | |
@@ -46,4 +46,4 @@ Existing GLBs in `public/models/` (from the scaffold, Blender `scripts/make-ship
 
 ## Last test
 
-`npm test` and `npm run build` passed for step 09c (ONC and OET).
+`npm test` and `npm run build` passed for step 10 (webcams).
