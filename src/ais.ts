@@ -176,12 +176,25 @@ export async function fetchDigitraffic(): Promise<AisShip[]> {
   return parseDigitrafficLocations(locations, vessels);
 }
 
-/** Open AIS used when the local AISStream proxy is down. 12b extends this with Norway. */
-export async function fetchOpenAis(): Promise<{ mode: 'digitraffic' | 'demo'; ships: AisShip[] }> {
+/**
+ * Norway coastal AIS. No key-free URL was confirmed (see ENDPOINTS.kystverketAis).
+ * Returns an empty list rather than inventing an endpoint or scraping a map.
+ */
+export async function fetchKystverket(): Promise<AisShip[]> {
+  if (!ENDPOINTS.kystverketAis) return [];
+  return [];
+}
+
+/** Open AIS used when the local AISStream proxy is down. Digitraffic, then Norway, then demo. */
+export async function fetchOpenAis(): Promise<{ mode: 'digitraffic' | 'kystverket' | 'demo'; ships: AisShip[] }> {
   try {
     const ships = await fetchDigitraffic();
     if (ships.length) return { mode: 'digitraffic', ships };
-  } catch { /* fall through to demo ships already on the globe */ }
+  } catch { /* try Norway next */ }
+  try {
+    const ships = await fetchKystverket();
+    if (ships.length) return { mode: 'kystverket', ships };
+  } catch { /* demo ships already on the globe */ }
   return { mode: 'demo', ships: [] };
 }
 export const AISSTREAM_WS = ENDPOINTS.aisstreamWs;

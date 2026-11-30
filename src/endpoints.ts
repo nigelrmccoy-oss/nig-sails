@@ -41,6 +41,12 @@ export const ENDPOINTS = {
   digitrafficAis: 'https://meri.digitraffic.fi/api/ais/v1/locations',
   digitrafficDocs: 'https://www.digitraffic.fi/en/marine-traffic/',
   kystverketDocs: 'https://www.kystverket.no/en/navigation-and-monitoring/ais/',
+  /**
+   * Checked 2026-11-29: the English docs URL above returned 404.
+   * BarentsWatch AIS (https://www.barentswatch.no/) requires a registered client.
+   * No key-free feed URL is recorded here.
+   */
+  kystverketAis: '',
 } as const;
 
 export const FORBIDDEN = [
