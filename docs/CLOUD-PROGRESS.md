@@ -33,7 +33,7 @@ Overpass: use `overpass-api.de`, `overpass.kumi.systems`, or `overpass.private.c
 | 11a `11a-ndbc-live.md` | done | `parseNdbcRealtime` plus a buoy-card refresh. Failures say “NDBC feed unavailable”. 10 minute cache when `mayPersist` allows it. |
 | 11b `11b-open-meteo.md` | done | `fetchMarine` and `sampleFromMarine`. Memory cache 30 min. Demo arrows stay ESTIMATE. Not drawn yet (11c). |
 | 11c `11c-currents-particles.md` | done | Static Open-Meteo arrows around the camera (5 points, debounced). Particles were not used. Demo ESTIMATE arrows remain. |
-| 12a `12a-ais-digitraffic.md` | not done | |
+| 12a `12a-ais-digitraffic.md` | done | When the proxy is down, `fetchOpenAis` loads Digitraffic (gzip, 150-ship cap) and refreshes every 60s. DEMO ships stay. |
 | 12b `12b-ais-kystverket.md` | not done | |
 | 12c `12c-ais-status-models.md` | not done | Do not break the 6-model test until the fleet commit updates it. |
 | 13 `13-tests-polish.md` | not done | |
@@ -46,4 +46,4 @@ Existing GLBs in `public/models/` (from the scaffold, Blender `scripts/make-ship
 
 ## Last test
 
-`npm test` and `npm run build` passed for step 11c (current arrows).
+`npm test` and `npm run build` passed for step 12a (Digitraffic).

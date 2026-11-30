@@ -17,7 +17,7 @@ import { webcamsCollection } from './webcams.ts';
 import { buoysCollection, ndbcCardExtras, parseNdbcRealtime } from './weather.ts';
 import { lightsCollection } from './lights.ts';
 import { cardFor } from './lookup.ts';
-import { demoShips, pickAisMode, shipCard, type AisShip } from './ais.ts';
+import { demoShips, fetchOpenAis, pickAisMode, shipCard, type AisShip } from './ais.ts';
 import { modelUrl } from './ships.ts';
 import { arrowSegment, demoCurrentArrows, fetchMarine, sampleFromMarine, viewSamplePoints } from './currents.ts';
 import { ENDPOINTS } from './endpoints.ts';
@@ -220,7 +220,11 @@ async function placeShip(s: AisShip): Promise<void> {
 let aisMode = pickAisMode({ proxyUp: false, hasKey: !!readLocalAisKey() });
 const ships: AisShip[] = [];
 
+let aisRefreshArmed = false;
+
 async function startAis(): Promise<void> {
+  for (const ent of shipEntities.values()) viewer.entities.remove(ent);
+  shipEntities.clear();
   ships.length = 0;
   for (const s of demoShips()) {
     ships.push(s);
@@ -235,12 +239,28 @@ async function startAis(): Promise<void> {
     }
   } catch { /* proxy optional */ }
   aisMode = pickAisMode({ proxyUp, hasKey: !!readLocalAisKey() });
+  if (!proxyUp) {
+    const open = await fetchOpenAis();
+    if (open.ships.length) {
+      for (const s of open.ships) {
+        ships.push(s);
+        if (enabled.ais) await placeShip(s);
+      }
+      aisMode = open.mode;
+    }
+  }
   const kpi = document.querySelector('#kpiAis');
   if (kpi) kpi.textContent = proxyUp ? 'aisstream (proxy)' : aisMode;
   document.querySelector('#aisStatus')!.textContent = proxyUp
     ? 'AIS: local proxy reports a key is configured (not shown).'
-    : 'AIS: proxy not up — showing DEMO ships. Finland Digitraffic / Norway Kystverket are fallbacks (see prompts).';
+    : aisMode === 'digitraffic'
+      ? 'AIS: Finland Digitraffic (open). No AISStream key was requested.'
+      : 'AIS: proxy not up — showing DEMO ships. Finland Digitraffic is the open fallback.';
   refreshKpis();
+  if (!proxyUp && !aisRefreshArmed) {
+    aisRefreshArmed = true;
+    window.setInterval(() => { void startAis(); }, 60_000);
+  }
 }
 
 const card = bindCard(document.querySelector<HTMLElement>('#card')!);

@@ -101,6 +101,88 @@ export function pickAisMode(opts: { proxyUp: boolean; hasKey: boolean }): AisMod
 }
 
 export const DIGITRAFFIC_URL = ENDPOINTS.digitrafficAis;
+export const DIGITRAFFIC_VESSELS_URL = 'https://meri.digitraffic.fi/api/ais/v1/vessels';
 export const KYSTVERKET_DOCS = ENDPOINTS.kystverketDocs;
+
+const DIGITRAFFIC_HEADERS = {
+  'User-Agent': 'nig-sails/0.1 (nigelrmccoy-oss)',
+  Accept: 'application/json',
+  'Accept-Encoding': 'gzip',
+};
+
+/** Pure mapper for the Digitraffic locations GeoJSON plus the optional vessels list. */
+export function parseDigitrafficLocations(locations: unknown, vessels?: unknown, limit = 150): AisShip[] {
+  const meta = new Map<string, { name?: string; shipType?: number }>();
+  if (Array.isArray(vessels)) {
+    for (const raw of vessels) {
+      if (!raw || typeof raw !== 'object') continue;
+      const v = raw as Record<string, unknown>;
+      const mmsi = String(v.mmsi ?? '');
+      if (!mmsi) continue;
+      const shipType = Number(v.shipType);
+      meta.set(mmsi, {
+        name: typeof v.name === 'string' ? v.name.trim() : undefined,
+        shipType: Number.isFinite(shipType) ? shipType : undefined,
+      });
+    }
+  }
+  const features = (locations && typeof locations === 'object'
+    ? (locations as { features?: unknown[] }).features
+    : undefined) || [];
+  const out: AisShip[] = [];
+  for (const raw of features) {
+    if (out.length >= limit) break;
+    if (!raw || typeof raw !== 'object') continue;
+    const f = raw as Record<string, unknown>;
+    const geom = f.geometry as { coordinates?: unknown[] } | undefined;
+    const coords = geom?.coordinates;
+    const lon = Number(coords?.[0]);
+    const lat = Number(coords?.[1]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    const props = (f.properties || {}) as Record<string, unknown>;
+    const mmsi = String(f.mmsi ?? props.mmsi ?? '');
+    const extra = mmsi ? meta.get(mmsi) : undefined;
+    const name = extra?.name || (mmsi ? `MMSI ${mmsi}` : 'AIS vessel');
+    const sog = Number(props.sog);
+    const cog = Number(props.cog);
+    const heading = Number(props.heading);
+    const shipType = extra?.shipType;
+    out.push({
+      id: mmsi ? `fi-${mmsi}` : `${lon.toFixed(3)},${lat.toFixed(3)}`,
+      mmsi: mmsi || undefined,
+      name,
+      lat,
+      lon,
+      cog: Number.isFinite(cog) ? cog : undefined,
+      sog: Number.isFinite(sog) ? sog : undefined,
+      heading: Number.isFinite(heading) && heading < 360 ? heading : undefined,
+      shipType,
+      model: modelForAis(shipType, name),
+      demo: false,
+    });
+  }
+  return out;
+}
+
+export async function fetchDigitraffic(): Promise<AisShip[]> {
+  const loc = await fetch(DIGITRAFFIC_URL, { headers: DIGITRAFFIC_HEADERS, signal: AbortSignal.timeout(12_000) });
+  if (!loc.ok) throw new Error(`digitraffic ${loc.status}`);
+  const locations = await loc.json();
+  let vessels: unknown = [];
+  try {
+    const vr = await fetch(DIGITRAFFIC_VESSELS_URL, { headers: DIGITRAFFIC_HEADERS, signal: AbortSignal.timeout(12_000) });
+    if (vr.ok) vessels = await vr.json();
+  } catch { /* names are optional */ }
+  return parseDigitrafficLocations(locations, vessels);
+}
+
+/** Open AIS used when the local AISStream proxy is down. 12b extends this with Norway. */
+export async function fetchOpenAis(): Promise<{ mode: 'digitraffic' | 'demo'; ships: AisShip[] }> {
+  try {
+    const ships = await fetchDigitraffic();
+    if (ships.length) return { mode: 'digitraffic', ships };
+  } catch { /* fall through to demo ships already on the globe */ }
+  return { mode: 'demo', ships: [] };
+}
 export const AISSTREAM_WS = ENDPOINTS.aisstreamWs;
 export const AIS_PROXY_WS = ENDPOINTS.aisProxyWs;
