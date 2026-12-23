@@ -89,12 +89,20 @@ function addGeo(id: LayerId, data: object, color: string, point = true): void {
       e.name = String(props?.name?.getValue?.() ?? fid);
       (e as Cesium.Entity & { nsKind?: string; nsId?: string }).nsKind = kind;
       (e as Cesium.Entity & { nsKind?: string; nsId?: string }).nsId = fid;
-      if (point && e.position && !e.billboard && !e.point) {
+      if (point && e.position) {
+        e.billboard = undefined;
+        const pixelSize = id === 'ports' ? 9 : id === 'lights' ? 6 : id === 'research' || id === 'webcams' ? 8 : 7;
+        const outlineColor = Cesium.Color.WHITE.withAlpha(0.8);
+        const outlineWidth = 1;
+        const scaleByDistance = new Cesium.NearFarScalar(2.0e5, 1.4, 1.2e7, 0.55);
+        const distanceDisplayCondition = id === 'lights' ? new Cesium.DistanceDisplayCondition(0, 6.0e6) : undefined;
         e.point = new Cesium.PointGraphics({
           color: Cesium.Color.fromCssColorString(color),
-          pixelSize: 8,
-          outlineColor: Cesium.Color.WHITE,
-          outlineWidth: 1,
+          pixelSize,
+          outlineColor,
+          outlineWidth,
+          scaleByDistance,
+          distanceDisplayCondition,
         });
       }
     }
