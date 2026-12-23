@@ -17,7 +17,7 @@ import { webcamsCollection } from './webcams.ts';
 import { buoysCollection, ndbcCardExtras, parseNdbcRealtime } from './weather.ts';
 import { lightsCollection } from './lights.ts';
 import { cardFor } from './lookup.ts';
-import { demoShips, fetchOpenAis, heritageFleet, pickAisMode, shipCard, type AisShip } from './ais.ts';
+import { demoShips, fetchOpenAis, heritageFleet, parseAisStreamMessage, pickAisMode, shipCard, type AisShip } from './ais.ts';
 import { modelUrl } from './ships.ts';
 import { arrowSegment, demoCurrentArrows, fetchMarine, sampleFromMarine, viewSamplePoints } from './currents.ts';
 import { ENDPOINTS } from './endpoints.ts';
@@ -233,8 +233,10 @@ async function placeShip(s: AisShip): Promise<void> {
 
 let aisMode = pickAisMode({ proxyUp: false, hasKey: !!readLocalAisKey() });
 const ships: AisShip[] = [];
-
+const proxyWs = new WebSocket(ENDPOINTS.aisProxyWs);
+let aisModeConfirmed = false;
 let aisRefreshArmed = false;
+let renderThrottle = 0;
 
 async function startAis(): Promise<void> {
   for (const ent of shipEntities.values()) viewer.entities.remove(ent);
@@ -253,7 +255,31 @@ async function startAis(): Promise<void> {
     }
   } catch { /* proxy optional */ }
   aisMode = pickAisMode({ proxyUp, hasKey: !!readLocalAisKey() });
-  if (!proxyUp) {
+  if (proxyUp) {
+    proxyWs.onopen = () => {
+      proxyWs.send(JSON.stringify({
+        BoundingBoxes: [[[-90, -180], [90, 180]]],
+        FilterMessageTypes: ['PositionReport'],
+      }));
+    };
+    proxyWs.onmessage = (ev) => {
+      try {
+        const s = parseAisStreamMessage(JSON.parse(String(ev.data)));
+        if (s) {
+          const idx = ships.findIndex((x) => x.id === s.id);
+          if (idx >= 0) ships[idx] = s;
+          else if (ships.length < 2000) ships.push(s);
+          else return;
+          if (enabled.ais) void placeShip(s);
+          if (!renderThrottle) {
+            renderThrottle = window.setTimeout(() => { renderThrottle = 0; viewer.scene.requestRender(); }, 1000);
+          }
+        }
+      } catch { /* ignore malformed */ }
+    };
+    proxyWs.onerror = () => { /* fallback to open AIS */ };
+    proxyWs.onclose = () => { /* fallback to open AIS */ };
+  } else {
     const open = await fetchOpenAis();
     if (open.ships.length) {
       for (const s of open.ships) {
@@ -264,8 +290,8 @@ async function startAis(): Promise<void> {
     }
   }
   const kpi = document.querySelector('#kpiAis');
-  if (kpi) kpi.textContent = proxyUp ? 'aisstream (proxy)' : aisMode;
-  document.querySelector('#aisStatus')!.textContent = proxyUp
+  if (kpi) kpi.textContent = aisModeConfirmed ? 'aisstream (proxy)' : aisMode;
+  document.querySelector('#aisStatus')!.textContent = aisModeConfirmed
     ? 'AIS: local proxy reports a key is configured (not shown).'
     : aisMode === 'digitraffic'
       ? 'AIS: Finland Digitraffic (open). No AISStream key was requested.'
@@ -327,8 +353,26 @@ function setLayer(id: LayerId, on: boolean): void {
     if (!on && hasLive) viewer.dataSources.remove(liveCurrents, false);
   }
   if (id === 'ais') {
-    if (on) { for (const s of ships) void placeShip(s); }
-    else {
+    if (on) {
+      for (const s of ships) void placeShip(s);
+      if (aisModeConfirmed) {
+        proxyWs.onmessage = (ev) => {
+          try {
+            const s = parseAisStreamMessage(JSON.parse(String(ev.data)));
+            if (s) {
+              const idx = ships.findIndex((x) => x.id === s.id);
+              if (idx >= 0) ships[idx] = s;
+              else if (ships.length < 2000) ships.push(s);
+              else return;
+              void placeShip(s);
+              if (!renderThrottle) {
+                renderThrottle = window.setTimeout(() => { renderThrottle = 0; viewer.scene.requestRender(); }, 1000);
+              }
+            }
+          } catch { /* ignore malformed */ }
+        };
+      }
+    } else {
       for (const e of shipEntities.values()) viewer.entities.remove(e);
       shipEntities.clear();
     }
@@ -338,6 +382,10 @@ function setLayer(id: LayerId, on: boolean): void {
 }
 
 bindLayerRail(document.querySelector<HTMLElement>('#layerRail')!, enabled, setLayer);
+
+proxyWs.onmessage = () => { /* no-op until aisModeConfirmed */ };
+proxyWs.onerror = () => { /* no-op until aisModeConfirmed */ };
+proxyWs.onclose = () => { /* no-op until aisModeConfirmed */ };
 
 viewer.selectedEntityChanged.addEventListener((ent) => {
   if (!ent) return;
