@@ -6,7 +6,7 @@ import { bindOptions, readLocalAisKey } from './ui/options.ts';
 import { bindLayerRail } from './ui/layerRail.ts';
 import { bindCard, type InfoCard } from './cards.ts';
 import { LAYERS, defaultEnabled, type LayerId } from './layers.ts';
-import { gebcoWms, emodnetBathyWms } from './bathymetry.ts';
+import { gebcoWms, emodnetBathyWms, noaaBathyWms } from './bathymetry.ts';
 import { bordersCollection, eezWms } from './borders.ts';
 import { wrecksCollection } from './wrecks.ts';
 import { cablesCollection } from './cables.ts';
@@ -123,6 +123,9 @@ imagery.gebco.show = enabled.gebco;
 const e = emodnetBathyWms();
 imagery['emodnet-bathy'] = wms(e);
 imagery['emodnet-bathy'].show = enabled['emodnet-bathy'];
+const nb = noaaBathyWms();
+imagery['noaa-bathy'] = wms(nb, 'NOAA coastal DEM not loaded');
+imagery['noaa-bathy'].show = enabled['noaa-bathy'];
 const density = vesselDensityWms();
 if (density.layers) {
   imagery.density = wms(density);

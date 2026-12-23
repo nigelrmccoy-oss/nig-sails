@@ -31,7 +31,7 @@ export type LayerDef = {
 export const LAYERS: LayerDef[] = [
   { id: 'gebco', label: 'GEBCO bathymetry', group: 'bathymetry', defaultOn: true, status: 'live', source: 'GEBCO WMS GEBCO_LATEST (public domain)' },
   { id: 'emodnet-bathy', label: 'EMODnet bathymetry', group: 'bathymetry', defaultOn: false, status: 'live', source: 'EMODnet Bathymetry WMS emodnet:mean_multicolour (CC BY 4.0)' },
-  { id: 'noaa-bathy', label: 'NOAA coastal DEM', group: 'bathymetry', defaultOn: false, status: 'stub', source: 'NOAA NCEI CRM_mosaic WMS helper (not drawn yet)' },
+  { id: 'noaa-bathy', label: 'NOAA coastal DEM', group: 'bathymetry', defaultOn: false, status: 'live', source: 'NOAA NCEI Coastal Relief Model WMS CRM_mosaic (US public domain)' },
   { id: 'ports', label: 'Ports (WPI large harbours)', group: 'nautical', defaultOn: true, status: 'baked', source: 'NGA World Port Index via HDX (public domain)' },
   { id: 'lights', label: 'Lights & buoys', group: 'nautical', defaultOn: false, status: 'baked', source: 'OpenSeaMap / OSM lighthouses (ODbL)' },
   { id: 'lanes', label: 'Shipping lanes', group: 'traffic', defaultOn: true, status: 'baked', source: 'Major corridors (ESTIMATE centerlines)' },
