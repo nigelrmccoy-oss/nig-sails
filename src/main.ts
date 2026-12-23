@@ -188,7 +188,7 @@ viewer.camera.moveEnd.addEventListener(() => {
 
 async function placeShip(s: AisShip): Promise<void> {
   const pos = Cesium.Cartesian3.fromDegrees(s.lon, s.lat, 20);
-  const heading = Cesium.Math.toRadians(-(s.heading ?? s.cog ?? 0));
+  const heading = Cesium.Math.toRadians(s.heading ?? s.cog ?? 0);
   const hpr = new Cesium.HeadingPitchRoll(heading, 0, 0);
   const orient = Cesium.Transforms.headingPitchRollQuaternion(pos, hpr);
   let ent = shipEntities.get(s.id);
@@ -200,8 +200,8 @@ async function placeShip(s: AisShip): Promise<void> {
       orientation: orient,
       model: {
         uri: modelUrl(s.model),
-        minimumPixelSize: 32,
-        maximumScale: 20000,
+        minimumPixelSize: 14,
+        maximumScale: 1500,
         scale: 1,
       },
       label: {
