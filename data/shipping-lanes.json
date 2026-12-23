@@ -1,152 +1,1471 @@
 [
-  {
-    "id": "malacca",
-    "name": "Strait of Malacca corridor",
-    "coords": [
-      [
-        100.3,
-        2.2
-      ],
-      [
-        103.5,
-        1.3
-      ],
-      [
-        104.4,
-        1.3
-      ]
-    ],
-    "notes": "ESTIMATE centerline of a major public shipping corridor, pending World Bank / EMODnet density rasters.",
-    "sourceName": "publicly described corridor (ESTIMATE)",
-    "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
-    "licence": "ESTIMATE geometry; density data not baked yet",
-    "estimate": true
-  },
-  {
-    "id": "english-channel",
-    "name": "English Channel corridor",
-    "coords": [
-      [
-        -5.5,
-        50.0
-      ],
-      [
-        -1.5,
-        50.2
-      ],
-      [
-        1.5,
-        51.0
-      ],
-      [
-        2.5,
-        51.4
-      ]
-    ],
-    "notes": "ESTIMATE centerline pending official density rasters.",
-    "sourceName": "publicly described corridor (ESTIMATE)",
-    "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
-    "licence": "ESTIMATE geometry; density data not baked yet",
-    "estimate": true
-  },
-  {
-    "id": "suez",
-    "name": "Suez / Red Sea corridor",
-    "coords": [
-      [
-        32.3,
-        31.3
-      ],
-      [
-        32.35,
-        30.0
-      ],
-      [
-        33.9,
-        27.4
-      ],
-      [
-        34.2,
-        23.0
-      ],
-      [
-        43.3,
-        12.6
-      ]
-    ],
-    "notes": "ESTIMATE centerline along the canal and Red Sea.",
-    "sourceName": "publicly described corridor (ESTIMATE)",
-    "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
-    "licence": "ESTIMATE geometry; density data not baked yet",
-    "estimate": true
-  },
-  {
-    "id": "panama",
-    "name": "Panama approaches",
-    "coords": [
-      [
-        -79.9,
-        9.3
-      ],
-      [
-        -79.55,
-        8.95
-      ],
-      [
-        -79.1,
-        8.4
-      ]
-    ],
-    "notes": "ESTIMATE centerline of canal approaches.",
-    "sourceName": "publicly described corridor (ESTIMATE)",
-    "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
-    "licence": "ESTIMATE geometry; density data not baked yet",
-    "estimate": true
-  },
-  {
-    "id": "cape-aghulhas",
-    "name": "Cape of Good Hope corridor",
-    "coords": [
-      [
-        18.0,
-        -34.2
-      ],
-      [
-        20.0,
-        -35.2
-      ],
-      [
-        25.0,
-        -35.0
-      ]
-    ],
-    "notes": "ESTIMATE centerline of the Cape route.",
-    "sourceName": "publicly described corridor (ESTIMATE)",
-    "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
-    "licence": "ESTIMATE geometry; density data not baked yet",
-    "estimate": true
-  },
-  {
-    "id": "gibraltar",
-    "name": "Strait of Gibraltar corridor",
-    "coords": [
-      [
-        -6.3,
-        35.9
-      ],
-      [
-        -5.4,
-        35.95
-      ],
-      [
-        -5.0,
-        36.0
-      ]
-    ],
-    "notes": "ESTIMATE centerline.",
-    "sourceName": "publicly described corridor (ESTIMATE)",
-    "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
-    "licence": "ESTIMATE geometry; density data not baked yet",
-    "estimate": true
-  }
+ {
+  "id": "malacca",
+  "name": "Strait of Malacca corridor",
+  "coords": [
+   [
+    100.3,
+    2.2
+   ],
+   [
+    103.5,
+    1.3
+   ],
+   [
+    104.4,
+    1.3
+   ]
+  ],
+  "notes": "ESTIMATE centerline of a major public shipping corridor, pending World Bank / EMODnet density rasters.",
+  "sourceName": "publicly described corridor (ESTIMATE)",
+  "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
+  "licence": "ESTIMATE geometry; density data not baked yet",
+  "estimate": true
+ },
+ {
+  "id": "english-channel",
+  "name": "English Channel corridor",
+  "coords": [
+   [
+    -5.5,
+    50.0
+   ],
+   [
+    -1.5,
+    50.2
+   ],
+   [
+    1.5,
+    51.0
+   ],
+   [
+    2.5,
+    51.4
+   ]
+  ],
+  "notes": "ESTIMATE centerline pending official density rasters.",
+  "sourceName": "publicly described corridor (ESTIMATE)",
+  "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
+  "licence": "ESTIMATE geometry; density data not baked yet",
+  "estimate": true
+ },
+ {
+  "id": "suez",
+  "name": "Suez / Red Sea corridor",
+  "coords": [
+   [
+    32.3,
+    31.3
+   ],
+   [
+    32.35,
+    30.0
+   ],
+   [
+    33.9,
+    27.4
+   ],
+   [
+    34.2,
+    23.0
+   ],
+   [
+    43.3,
+    12.6
+   ]
+  ],
+  "notes": "ESTIMATE centerline along the canal and Red Sea.",
+  "sourceName": "publicly described corridor (ESTIMATE)",
+  "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
+  "licence": "ESTIMATE geometry; density data not baked yet",
+  "estimate": true
+ },
+ {
+  "id": "panama",
+  "name": "Panama approaches",
+  "coords": [
+   [
+    -79.9,
+    9.3
+   ],
+   [
+    -79.55,
+    8.95
+   ],
+   [
+    -79.1,
+    8.4
+   ]
+  ],
+  "notes": "ESTIMATE centerline of canal approaches.",
+  "sourceName": "publicly described corridor (ESTIMATE)",
+  "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
+  "licence": "ESTIMATE geometry; density data not baked yet",
+  "estimate": true
+ },
+ {
+  "id": "cape-aghulhas",
+  "name": "Cape of Good Hope corridor",
+  "coords": [
+   [
+    18.0,
+    -34.2
+   ],
+   [
+    20.0,
+    -35.2
+   ],
+   [
+    25.0,
+    -35.0
+   ]
+  ],
+  "notes": "ESTIMATE centerline of the Cape route.",
+  "sourceName": "publicly described corridor (ESTIMATE)",
+  "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
+  "licence": "ESTIMATE geometry; density data not baked yet",
+  "estimate": true
+ },
+ {
+  "id": "gibraltar",
+  "name": "Strait of Gibraltar corridor",
+  "coords": [
+   [
+    -6.3,
+    35.9
+   ],
+   [
+    -5.4,
+    35.95
+   ],
+   [
+    -5.0,
+    36.0
+   ]
+  ],
+  "notes": "ESTIMATE centerline.",
+  "sourceName": "publicly described corridor (ESTIMATE)",
+  "sourceUrl": "https://datacatalog.worldbank.org/search/dataset/0037580/Global-Shipping-Traffic-Density",
+  "licence": "ESTIMATE geometry; density data not baked yet",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-0",
+  "name": "South Atlantic - Europe - Baltic lane",
+  "coords": [
+   [
+    -34.858,
+    -8.137
+   ],
+   [
+    -25.63,
+    16.957
+   ],
+   [
+    -21.953,
+    24.838
+   ],
+   [
+    -18.696,
+    31.012
+   ],
+   [
+    -15.254,
+    36.685
+   ],
+   [
+    -11.7,
+    41.682
+   ],
+   [
+    -7.991,
+    46.08
+   ],
+   [
+    -5.675,
+    48.455
+   ],
+   [
+    0.851,
+    50.749
+   ],
+   [
+    4.678,
+    53.708
+   ],
+   [
+    7.175,
+    57.04
+   ],
+   [
+    10.575,
+    58.277
+   ],
+   [
+    11.449,
+    56.382
+   ],
+   [
+    12.537,
+    54.987
+   ],
+   [
+    15.651,
+    55.377
+   ],
+   [
+    18.796,
+    56.755
+   ],
+   [
+    21.559,
+    59.102
+   ],
+   [
+    22.729,
+    59.594
+   ],
+   [
+    27.456,
+    60.002
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 0.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-1",
+  "name": "Gulf of Alaska - Pacific Northwest lane",
+  "coords": [
+   [
+    -165.501,
+    53.937
+   ],
+   [
+    -154.79,
+    53.952
+   ],
+   [
+    -144.341,
+    53.027
+   ],
+   [
+    -134.341,
+    51.195
+   ],
+   [
+    -124.94,
+    48.471
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 1.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-4",
+  "name": "North Pacific (Aleutians - Japan) lane",
+  "coords": [
+   [
+    174.901,
+    52.383
+   ],
+   [
+    167.389,
+    50.952
+   ],
+   [
+    160.158,
+    48.991
+   ],
+   [
+    153.397,
+    46.56
+   ],
+   [
+    146.983,
+    43.621
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 4.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-5",
+  "name": "Newfoundland - English Channel lane (westbound transatlantic)",
+  "coords": [
+   [
+    -53.299,
+    46.63
+   ],
+   [
+    -47.396,
+    48.178
+   ],
+   [
+    -41.145,
+    49.404
+   ],
+   [
+    -34.773,
+    50.262
+   ],
+   [
+    -28.361,
+    50.754
+   ],
+   [
+    -21.325,
+    50.881
+   ],
+   [
+    -14.189,
+    50.571
+   ],
+   [
+    -7.216,
+    49.838
+   ],
+   [
+    -4.846,
+    48.988
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 5.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-6",
+  "name": "North Pacific - US West Coast lane (east)",
+  "coords": [
+   [
+    -180.0,
+    50.559
+   ],
+   [
+    -172.271,
+    50.735
+   ],
+   [
+    -164.437,
+    50.383
+   ],
+   [
+    -156.9,
+    49.527
+   ],
+   [
+    -149.388,
+    48.136
+   ],
+   [
+    -142.205,
+    46.246
+   ],
+   [
+    -135.397,
+    43.883
+   ],
+   [
+    -128.982,
+    41.065
+   ],
+   [
+    -122.773,
+    37.712
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 6.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-8",
+  "name": "Japan - North Pacific lane",
+  "coords": [
+   [
+    143.309,
+    41.702
+   ],
+   [
+    151.771,
+    45.145
+   ],
+   [
+    160.714,
+    47.767
+   ],
+   [
+    170.107,
+    49.572
+   ],
+   [
+    179.904,
+    50.553
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 8.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-9",
+  "name": "US West Coast coastal lane",
+  "coords": [
+   [
+    -122.774,
+    37.712
+   ],
+   [
+    -125.398,
+    38.646
+   ],
+   [
+    -124.94,
+    48.471
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 9.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-10",
+  "name": "Strait of Gibraltar - Newfoundland lane (eastbound transatlantic)",
+  "coords": [
+   [
+    -9.485,
+    36.599
+   ],
+   [
+    -14.349,
+    38.941
+   ],
+   [
+    -19.568,
+    41.09
+   ],
+   [
+    -24.721,
+    42.871
+   ],
+   [
+    -30.017,
+    44.368
+   ],
+   [
+    -35.537,
+    45.597
+   ],
+   [
+    -41.17,
+    46.533
+   ],
+   [
+    -47.058,
+    47.194
+   ],
+   [
+    -52.87,
+    47.548
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 10.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-11",
+  "name": "US West Coast - North Pacific lane (west)",
+  "coords": [
+   [
+    -120.647,
+    34.197
+   ],
+   [
+    -127.229,
+    37.542
+   ],
+   [
+    -134.142,
+    40.391
+   ],
+   [
+    -141.313,
+    42.713
+   ],
+   [
+    -148.596,
+    44.477
+   ],
+   [
+    -156.405,
+    45.773
+   ],
+   [
+    -164.202,
+    46.5
+   ],
+   [
+    -172.144,
+    46.682
+   ],
+   [
+    -180.0,
+    46.312
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 11.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-14",
+  "name": "North Pacific - Japan lane",
+  "coords": [
+   [
+    179.926,
+    46.306
+   ],
+   [
+    169.279,
+    44.907
+   ],
+   [
+    158.962,
+    42.472
+   ],
+   [
+    149.206,
+    39.043
+   ],
+   [
+    140.021,
+    34.644
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 14.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-15",
+  "name": "Nova Scotia - Caribbean lane",
+  "coords": [
+   [
+    -63.711,
+    44.493
+   ],
+   [
+    -71.375,
+    31.248
+   ],
+   [
+    -74.516,
+    23.205
+   ],
+   [
+    -74.758,
+    21.987
+   ],
+   [
+    -74.053,
+    20.174
+   ],
+   [
+    -76.247,
+    17.602
+   ],
+   [
+    -79.952,
+    9.324
+   ],
+   [
+    -67.921,
+    18.284
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 15.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-16",
+  "name": "North Pacific - Mexico Pacific lane",
+  "coords": [
+   [
+    -180.0,
+    43.951
+   ],
+   [
+    -170.165,
+    43.903
+   ],
+   [
+    -160.283,
+    42.98
+   ],
+   [
+    -150.676,
+    41.203
+   ],
+   [
+    -141.463,
+    38.611
+   ],
+   [
+    -132.712,
+    35.242
+   ],
+   [
+    -124.312,
+    31.073
+   ],
+   [
+    -116.114,
+    26.038
+   ],
+   [
+    -107.799,
+    19.947
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 16.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-18",
+  "name": "Japan - North Pacific lane (eastbound)",
+  "coords": [
+   [
+    140.021,
+    34.644
+   ],
+   [
+    149.474,
+    38.413
+   ],
+   [
+    159.298,
+    41.215
+   ],
+   [
+    169.522,
+    43.069
+   ],
+   [
+    179.937,
+    43.949
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 18.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-21",
+  "name": "Japan - Bohai lane",
+  "coords": [
+   [
+    140.8,
+    41.602
+   ],
+   [
+    129.282,
+    34.802
+   ],
+   [
+    127.723,
+    33.435
+   ],
+   [
+    125.347,
+    34.072
+   ],
+   [
+    123.032,
+    37.426
+   ],
+   [
+    117.894,
+    38.879
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 21.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-22",
+  "name": "Hong Kong - Japan lane",
+  "coords": [
+   [
+    114.275,
+    22.211
+   ],
+   [
+    117.29,
+    22.961
+   ],
+   [
+    119.095,
+    23.93
+   ],
+   [
+    121.379,
+    26.702
+   ],
+   [
+    129.282,
+    34.802
+   ],
+   [
+    140.801,
+    41.601
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 22.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-23",
+  "name": "Strait of Gibraltar - Caribbean lane (transatlantic)",
+  "coords": [
+   [
+    -6.733,
+    35.894
+   ],
+   [
+    -14.729,
+    35.519
+   ],
+   [
+    -22.642,
+    34.623
+   ],
+   [
+    -30.471,
+    33.204
+   ],
+   [
+    -38.003,
+    31.311
+   ],
+   [
+    -45.543,
+    28.867
+   ],
+   [
+    -53.143,
+    25.843
+   ],
+   [
+    -60.5,
+    22.346
+   ],
+   [
+    -67.921,
+    18.284
+   ],
+   [
+    -71.375,
+    31.248
+   ],
+   [
+    -72.534,
+    39.363
+   ],
+   [
+    -74.012,
+    40.438
+   ],
+   [
+    -72.726,
+    28.102
+   ],
+   [
+    -71.364,
+    21.755
+   ],
+   [
+    -71.779,
+    20.738
+   ],
+   [
+    -74.278,
+    20.829
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 23.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-24",
+  "name": "Florida - US East Coast lane",
+  "coords": [
+   [
+    -79.877,
+    26.968
+   ],
+   [
+    -79.792,
+    30.378
+   ],
+   [
+    -79.379,
+    31.145
+   ],
+   [
+    -75.963,
+    33.965
+   ],
+   [
+    -75.169,
+    35.143
+   ],
+   [
+    -74.785,
+    38.325
+   ],
+   [
+    -75.202,
+    38.77
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 24.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-25",
+  "name": "Mediterranean lane (Gibraltar - Sicily)",
+  "coords": [
+   [
+    -5.585,
+    35.978
+   ],
+   [
+    -4.599,
+    36.407
+   ],
+   [
+    8.586,
+    37.94
+   ],
+   [
+    10.927,
+    37.439
+   ],
+   [
+    14.294,
+    35.897
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 25.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-26",
+  "name": "Mediterranean lane (Sicily - Port Said)",
+  "coords": [
+   [
+    14.294,
+    35.897
+   ],
+   [
+    30.0,
+    32.184
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 26.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-27",
+  "name": "Japan - Hong Kong lane",
+  "coords": [
+   [
+    139.745,
+    35.379
+   ],
+   [
+    139.809,
+    35.173
+   ],
+   [
+    138.494,
+    33.707
+   ],
+   [
+    131.385,
+    31.081
+   ],
+   [
+    121.379,
+    26.702
+   ],
+   [
+    119.095,
+    23.93
+   ],
+   [
+    117.29,
+    22.961
+   ],
+   [
+    114.275,
+    22.211
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 27.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-28",
+  "name": "Japan - Strait of Malacca lane",
+  "coords": [
+   [
+    139.745,
+    35.379
+   ],
+   [
+    139.809,
+    35.173
+   ],
+   [
+    138.493,
+    33.707
+   ],
+   [
+    122.626,
+    20.364
+   ],
+   [
+    121.433,
+    19.747
+   ],
+   [
+    109.933,
+    8.065
+   ],
+   [
+    105.435,
+    2.967
+   ],
+   [
+    105.105,
+    1.772
+   ],
+   [
+    104.04,
+    1.104
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 28.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-30",
+  "name": "Panama - US West Coast lane",
+  "coords": [
+   [
+    -79.535,
+    8.823
+   ],
+   [
+    -79.716,
+    7.368
+   ],
+   [
+    -81.01,
+    6.591
+   ],
+   [
+    -87.653,
+    9.143
+   ],
+   [
+    -107.799,
+    19.946
+   ],
+   [
+    -115.068,
+    26.619
+   ],
+   [
+    -116.073,
+    27.953
+   ],
+   [
+    -117.342,
+    32.591
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 30.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-34",
+  "name": "Suez - Sri Lanka lane",
+  "coords": [
+   [
+    32.741,
+    31.275
+   ],
+   [
+    32.541,
+    31.163
+   ],
+   [
+    32.497,
+    30.486
+   ],
+   [
+    33.229,
+    28.516
+   ],
+   [
+    34.032,
+    27.654
+   ],
+   [
+    34.572,
+    27.602
+   ],
+   [
+    35.285,
+    27.906
+   ],
+   [
+    35.663,
+    27.458
+   ],
+   [
+    42.862,
+    13.515
+   ],
+   [
+    43.575,
+    12.528
+   ],
+   [
+    45.174,
+    12.657
+   ],
+   [
+    50.918,
+    12.325
+   ],
+   [
+    51.607,
+    11.95
+   ],
+   [
+    80.802,
+    5.655
+   ],
+   [
+    80.0,
+    5.83
+   ],
+   [
+    76.921,
+    8.071
+   ],
+   [
+    75.823,
+    9.789
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 34.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-35",
+  "name": "Hong Kong - Shanghai lane",
+  "coords": [
+   [
+    114.275,
+    22.211
+   ],
+   [
+    117.29,
+    22.961
+   ],
+   [
+    119.095,
+    23.93
+   ],
+   [
+    121.379,
+    26.702
+   ],
+   [
+    122.684,
+    29.756
+   ],
+   [
+    122.712,
+    30.565
+   ],
+   [
+    122.402,
+    30.988
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 35.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-36",
+  "name": "Panama - Gulf of Mexico lane",
+  "coords": [
+   [
+    -79.952,
+    9.329
+   ],
+   [
+    -81.349,
+    10.186
+   ],
+   [
+    -81.671,
+    10.881
+   ],
+   [
+    -81.605,
+    13.466
+   ],
+   [
+    -82.347,
+    17.287
+   ],
+   [
+    -82.861,
+    18.278
+   ],
+   [
+    -86.414,
+    22.892
+   ],
+   [
+    -89.86,
+    29.321
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 36.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-38",
+  "name": "Strait of Hormuz - Sri Lanka lane",
+  "coords": [
+   [
+    56.703,
+    26.373
+   ],
+   [
+    57.461,
+    25.464
+   ],
+   [
+    72.773,
+    18.562
+   ],
+   [
+    75.823,
+    9.789
+   ],
+   [
+    76.921,
+    8.071
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 38.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-39",
+  "name": "Bab el-Mandeb - Strait of Hormuz lane",
+  "coords": [
+   [
+    45.174,
+    12.657
+   ],
+   [
+    49.047,
+    13.712
+   ],
+   [
+    56.74,
+    17.239
+   ],
+   [
+    58.274,
+    18.827
+   ],
+   [
+    59.308,
+    20.245
+   ],
+   [
+    60.152,
+    21.91
+   ],
+   [
+    60.214,
+    22.475
+   ],
+   [
+    56.703,
+    26.373
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 39.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-40",
+  "name": "Hong Kong - Strait of Malacca lane",
+  "coords": [
+   [
+    114.275,
+    22.211
+   ],
+   [
+    114.444,
+    21.851
+   ],
+   [
+    113.728,
+    19.12
+   ],
+   [
+    113.391,
+    16.061
+   ],
+   [
+    105.435,
+    2.967
+   ],
+   [
+    105.105,
+    1.772
+   ],
+   [
+    104.04,
+    1.104
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 40.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-41",
+  "name": "Mexico Pacific - Panama lane",
+  "coords": [
+   [
+    -107.799,
+    19.947
+   ],
+   [
+    -87.653,
+    9.143
+   ],
+   [
+    -81.009,
+    6.591
+   ],
+   [
+    -79.716,
+    7.369
+   ],
+   [
+    -79.534,
+    8.823
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 41.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-43",
+  "name": "West Africa - Cape of Good Hope lane",
+  "coords": [
+   [
+    -17.609,
+    10.054
+   ],
+   [
+    -16.424,
+    8.752
+   ],
+   [
+    -2.59,
+    -10.787
+   ],
+   [
+    3.783,
+    -19.121
+   ],
+   [
+    11.055,
+    -27.457
+   ],
+   [
+    18.54,
+    -34.574
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 43.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-44",
+  "name": "Strait of Malacca - Sri Lanka lane",
+  "coords": [
+   [
+    95.274,
+    6.078
+   ],
+   [
+    80.802,
+    5.655
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 44.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-47",
+  "name": "Brazil coast lane (north)",
+  "coords": [
+   [
+    -34.605,
+    -4.734
+   ],
+   [
+    -34.674,
+    -8.07
+   ],
+   [
+    -38.13,
+    -18.052
+   ],
+   [
+    -40.531,
+    -22.086
+   ],
+   [
+    -41.825,
+    -23.147
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 47.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ },
+ {
+  "id": "major-lane-50",
+  "name": "Brazil - Uruguay coast lane",
+  "coords": [
+   [
+    -41.825,
+    -23.147
+   ],
+   [
+    -53.833,
+    -35.162
+   ]
+  ],
+  "notes": "ESTIMATE major shipping lane, simplified (Douglas-Peucker 0.15 deg) from the Major class of Global Shipping Lanes v1, part index 50.",
+  "sourceName": "Benden, P. (2022). Global Shipping Lanes [Data set], Zenodo, georeferenced from CIA 'Map of the World's Oceans' (October 2012), Library of Congress",
+  "sourceUrl": "https://github.com/newzealandpaul/Shipping-Lanes/blob/main/data/Shipping_Lanes_v1.geojson",
+  "licence": "CC BY 4.0",
+  "estimate": true
+ }
 ]
