@@ -105,10 +105,16 @@ function addGeo(id: LayerId, data: object, color: string, point = true): void {
           distanceDisplayCondition,
         });
       }
+      if (e.polyline) {
+        e.polyline.clampToGround = new Cesium.ConstantProperty(true);
+        e.polyline.width = new Cesium.ConstantProperty(id === 'cables' ? 2.5 : 3.5);
+        e.polyline.zIndex = new Cesium.ConstantProperty(1);
+      }
     }
     sources[id] = ds;
     if (enabled[id]) void viewer.dataSources.add(ds);
-  });
+    viewer.scene.requestRender();
+  }).catch((err) => console.warn('layer load failed', id, err));
 }
 
 const g = gebcoWms();
