@@ -1,3 +1,21 @@
+import { mountHelp } from './helpPanel.ts';
+mountHelp({
+  title: 'Nig-Sails help',
+  how: [
+    'Use the layer list to turn bathymetry, ports, lanes, borders and ships on or off.',
+    'Live ships use the local AIS proxy through /ais on the same port as the page, then Digitraffic or demo ships.',
+  ],
+  controls: [
+    'Left drag: pan. Wheel: zoom. Middle drag: rotate.',
+    'H or ? Help (H): open this help.',
+  ],
+  glossary: [
+    ['AIS', 'Automatic Identification System ship positions.'],
+    ['Digitraffic', 'Open Finnish AIS feed used when the local proxy is down.'],
+    ['EEZ', 'Exclusive economic zone boundary.'],
+  ],
+});
+
 import * as Cesium from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 import { bindCache, cacheKey, mayPersist } from './map/MapCache.ts';
@@ -236,7 +254,13 @@ async function placeShip(s: AisShip): Promise<void> {
 
 let aisMode = pickAisMode({ proxyUp: false, hasKey: !!readLocalAisKey() });
 const ships: AisShip[] = [];
-const proxyWs = new WebSocket(ENDPOINTS.aisProxyWs);
+let proxyWs: WebSocket | null = null;
+function openProxyWs(): WebSocket {
+  if (!proxyWs || proxyWs.readyState === WebSocket.CLOSED) {
+    proxyWs = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + ENDPOINTS.aisProxyWs);
+  }
+  return proxyWs;
+}
 let aisModeConfirmed = false;
 let aisRefreshArmed = false;
 let renderThrottle = 0;
@@ -259,6 +283,7 @@ async function startAis(): Promise<void> {
   } catch { /* proxy optional */ }
   aisMode = pickAisMode({ proxyUp, hasKey: !!readLocalAisKey() });
   if (proxyUp) {
+    const proxyWs = openProxyWs();
     proxyWs.onopen = () => {
       proxyWs.send(JSON.stringify({
         BoundingBoxes: [[[-90, -180], [90, 180]]],
@@ -358,7 +383,7 @@ function setLayer(id: LayerId, on: boolean): void {
   if (id === 'ais') {
     if (on) {
       for (const s of ships) void placeShip(s);
-      if (aisModeConfirmed) {
+      if (aisModeConfirmed && proxyWs) {
         proxyWs.onmessage = (ev) => {
           try {
             const s = parseAisStreamMessage(JSON.parse(String(ev.data)));
@@ -386,9 +411,6 @@ function setLayer(id: LayerId, on: boolean): void {
 
 bindLayerRail(document.querySelector<HTMLElement>('#layerRail')!, enabled, setLayer);
 
-proxyWs.onmessage = () => { /* no-op until aisModeConfirmed */ };
-proxyWs.onerror = () => { /* no-op until aisModeConfirmed */ };
-proxyWs.onclose = () => { /* no-op until aisModeConfirmed */ };
 
 viewer.selectedEntityChanged.addEventListener((ent) => {
   if (!ent) return;

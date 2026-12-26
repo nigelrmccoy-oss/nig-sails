@@ -42,10 +42,22 @@ export default defineConfig({
         target: 'http://127.0.0.1:5191',
         ws: true,
         changeOrigin: false,
+        rewrite: (path) => path.replace(/^\/ais/, ''),
       },
     },
   },
-  preview: { port: 5190, host: '127.0.0.1' },
+  preview: {
+    port: 5190,
+    host: '127.0.0.1',
+    proxy: {
+      '/ais': {
+        target: 'http://127.0.0.1:5191',
+        ws: true,
+        changeOrigin: false,
+        rewrite: (path) => path.replace(/^\/ais/, ''),
+      },
+    },
+  },
   define: { CESIUM_BASE_URL: JSON.stringify('./cesium/') },
   plugins: [
     cesiumPublic(),
