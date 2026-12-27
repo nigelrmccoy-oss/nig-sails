@@ -1,0 +1,565 @@
+/* Maritime Night-Bridge HUD & Naval Help Guide Styles */
+
+.ns-drive-toggle {
+  position: absolute;
+  top: 0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(7, 16, 26, 0.92);
+  border: 1px solid #3db8c9;
+  color: #e8f4fb;
+  font: 600 0.82rem/1 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.48);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.ns-drive-toggle:hover {
+  background: rgba(16, 42, 58, 0.95);
+  border-color: #7ee3f2;
+}
+.ns-drive-toggle.is-active {
+  border-color: #3fb950;
+  color: #c8f7d0;
+}
+
+.ns-helm-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #e8f0f6;
+}
+.ns-helm-root[hidden] {
+  display: none;
+}
+
+/* Top selector bar — centered cleanly between left layer rail and right info card */
+.ns-helm-topbar {
+  pointer-events: auto;
+  position: absolute;
+  top: 2.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1060px, calc(100vw - 2rem));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.55rem;
+  padding: 0.4rem 0.65rem;
+  background: rgba(7, 16, 24, 0.9);
+  border: 1px solid #264054;
+  border-radius: 10px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.ns-select-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: #93acc0;
+}
+.ns-select-group select {
+  background: #0d1d2a;
+  color: #e8f0f6;
+  border: 1px solid #2a4559;
+  border-radius: 6px;
+  padding: 0.25rem 0.45rem;
+  font-size: 0.78rem;
+  max-width: 13.5rem;
+}
+.ns-select-group select:focus {
+  outline: none;
+  border-color: #3db8c9;
+}
+
+.ns-cam-pills {
+  display: inline-flex;
+  background: #0b1822;
+  border: 1px solid #243c4e;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.ns-cam-pills button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #9cb3c5;
+  padding: 0.24rem 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.ns-cam-pills button.is-active {
+  background: #1a475c;
+  color: #dff8ff;
+}
+
+.ns-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  border: 1px solid #2a4354;
+  background: #0e1e2b;
+  color: #9ab2c4;
+}
+.ns-pill.is-ready {
+  border-color: #3fb950;
+  color: #7ee787;
+  background: rgba(24, 68, 38, 0.45);
+}
+.ns-help-btn {
+  background: #233342;
+  border: 1px solid #e3b341;
+  color: #ffe8a3;
+  border-radius: 6px;
+  padding: 0.24rem 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ns-help-btn:hover {
+  background: #33485a;
+}
+
+/* Bottom Bridge Deck */
+.ns-helm-deck {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1320px, calc(100vw - 1.25rem));
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr 1.05fr 0.95fr 1.15fr;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(6, 14, 22, 0.92);
+  border: 1px solid #243e52;
+  border-radius: 12px;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 1120px) {
+  .ns-helm-deck {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .ns-helm-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+}
+
+.ns-panel {
+  background: rgba(11, 23, 35, 0.86);
+  border: 1px solid #1f3648;
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.ns-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7eb2c9;
+  border-bottom: 1px solid rgba(55, 92, 118, 0.45);
+  padding-bottom: 0.22rem;
+}
+
+.ns-mono {
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.ns-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.22rem 0.45rem;
+  font-size: 0.74rem;
+}
+.ns-kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+.ns-kv .k {
+  color: #87a1b6;
+  font-size: 0.69rem;
+}
+.ns-kv .v {
+  color: #e8f4fb;
+  font-weight: 650;
+}
+.ns-cyan { color: #56d6e6; }
+.ns-amber { color: #f0c056; }
+.ns-green { color: #56d364; }
+.ns-red { color: #ff6b63; }
+
+/* Gyrocompass */
+.ns-compass-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ns-compass-svg {
+  width: 96px;
+  height: 96px;
+  flex: none;
+}
+
+/* Rudder & Thruster bar */
+.ns-rudder-bar {
+  position: relative;
+  height: 14px;
+  background: #08131d;
+  border: 1px solid #243e52;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ns-rudder-center {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #4e738c;
+}
+.ns-rudder-fill {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  background: #3db8c9;
+  transition: left 60ms linear, width 60ms linear;
+}
+.ns-rudder-fill.is-port { background: #f85149; }
+.ns-rudder-fill.is-stbd { background: #3fb950; }
+.ns-rudder-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  color: #85a0b4;
+}
+
+/* Engine Order Telegraph */
+.ns-eot-ladder {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.2rem;
+}
+.ns-eot-btn {
+  padding: 0.2rem 0.15rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  border-radius: 4px;
+  border: 1px solid #263f52;
+  background: #0d1c29;
+  color: #a9c0d1;
+  text-align: center;
+  cursor: pointer;
+}
+.ns-eot-btn.is-ahead.is-active {
+  background: #174c34;
+  border-color: #3fb950;
+  color: #d6ffe0;
+}
+.ns-eot-btn.is-stop.is-active {
+  background: #3a3418;
+  border-color: #e3b341;
+  color: #fff1b8;
+}
+.ns-eot-btn.is-astern.is-active {
+  background: #521d22;
+  border-color: #f85149;
+  color: #ffd5d2;
+}
+
+.ns-bar-track {
+  height: 7px;
+  background: #08131d;
+  border: 1px solid #21384a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ns-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2b8ca1, #56d6e6);
+  transition: width 80ms linear;
+}
+
+.ns-note {
+  font-size: 0.68rem;
+  color: #e3b341;
+  line-height: 1.25;
+}
+
+/* Alarms */
+.ns-alarm-badge {
+  display: inline-block;
+  padding: 0.14rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ns-alarm-badge.is-warn {
+  background: rgba(227, 179, 65, 0.2);
+  border: 1px solid #e3b341;
+  color: #ffd97a;
+  animation: ns-alarm-pulse 1.2s ease-in-out infinite;
+}
+.ns-alarm-badge.is-crit {
+  background: rgba(248, 81, 73, 0.24);
+  border: 1px solid #f85149;
+  color: #ff9c96;
+  animation: ns-alarm-pulse 0.7s ease-in-out infinite;
+}
+@keyframes ns-alarm-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.48; }
+}
+
+/* Mini Radar PPI */
+.ns-radar-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+}
+.ns-radar-svg {
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #062118 0%, #03130e 75%, #020c09 100%);
+  border: 1px solid #1e5b42;
+}
+.ns-radar-sweep {
+  transform-origin: 60px 60px;
+  animation: ns-radar-sweep 4.5s linear infinite;
+}
+@keyframes ns-radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.ns-ice-blip {
+  animation: ns-ice-blink 0.9s steps(2, end) infinite;
+}
+@keyframes ns-ice-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* Autopilot & Submarine controls */
+.ns-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.24rem;
+}
+.ns-sm-btn {
+  background: #102433;
+  border: 1px solid #28455a;
+  color: #d6e7f2;
+  border-radius: 5px;
+  padding: 0.2rem 0.42rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ns-sm-btn:hover {
+  border-color: #3db8c9;
+}
+.ns-sm-btn.is-on {
+  background: #16485b;
+  border-color: #56d6e6;
+  color: #e6fbff;
+}
+.ns-sm-btn.is-danger {
+  background: #4d191e;
+  border-color: #f85149;
+  color: #ffd5d2;
+}
+
+.ns-sub-block {
+  border-top: 1px dashed #2b4c62;
+  padding-top: 0.28rem;
+  margin-top: 0.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.ns-sub-block input[type="range"] {
+  width: 100%;
+  accent-color: #3db8c9;
+}
+
+/* Naval Help Guide Modal */
+.ns-guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(3, 8, 14, 0.74);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.ns-guide-backdrop[hidden] {
+  display: none;
+}
+.ns-guide-modal {
+  width: min(920px, 96vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: #091520;
+  color: #e8f0f6;
+  border: 1px solid #355870;
+  border-radius: 12px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.ns-guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  background: #0d1e2d;
+  border-bottom: 1px solid #233c4f;
+}
+.ns-guide-header h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #ffe7a8;
+}
+.ns-guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.55rem 1rem;
+  background: #0b1824;
+  border-bottom: 1px solid #1e3547;
+}
+.ns-guide-tab {
+  background: #122434;
+  color: #b4cad9;
+  border: 1px solid #264256;
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ns-guide-tab.is-active {
+  background: #1b4b60;
+  border-color: #56d6e6;
+  color: #ecfbff;
+}
+.ns-guide-body {
+  padding: 1rem 1.15rem;
+  overflow-y: auto;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+.ns-guide-body h3 {
+  margin: 0.85rem 0 0.4rem;
+  font-size: 0.96rem;
+  color: #7ee3f2;
+}
+.ns-guide-body h3:first-child {
+  margin-top: 0;
+}
+.ns-guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.45rem 0 0.85rem;
+  font-size: 0.8rem;
+}
+.ns-guide-table th,
+.ns-guide-table td {
+  text-align: left;
+  padding: 0.4rem 0.55rem;
+  border-bottom: 1px solid #1d3345;
+  vertical-align: top;
+}
+.ns-guide-table th {
+  color: #9dc2d8;
+  background: rgba(18, 39, 56, 0.7);
+}
+.ns-guide-search {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  margin-bottom: 0.75rem;
+  background: #0d1d2b;
+  color: #e8f0f6;
+  border: 1px solid #2c4a60;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.ns-guide-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.65rem;
+  margin: 0.45rem 0 0.8rem;
+}
+.ns-guide-card {
+  background: #0e1e2c;
+  border: 1px solid #21394b;
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+}
+.ns-guide-card strong {
+  color: #ffe7a8;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.ns-glossary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 0.55rem;
+}
+.ns-glossary-item {
+  background: #0d1c29;
+  border: 1px solid #1f3547;
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+}
+.ns-glossary-item dt {
+  color: #ffe7a8;
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+.ns-glossary-item dd {
+  margin: 0.2rem 0 0;
+  color: #c8dae7;
+  font-size: 0.8rem;
+}
+
