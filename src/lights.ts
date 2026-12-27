@@ -1,4 +1,4 @@
-/** OpenSeaMap / OSM lights and buoys. Stub until the bake prompt fills data/lights.json. */
+/** OpenSeaMap / OSM lights and buoys, loaded from the baked data/lights.json. */
 import lightsJson from '../data/lights.json' with { type: 'json' };
 import { ENDPOINTS } from './endpoints.ts';
 import { fc, type Feature, type FeatureCollection } from './geo.ts';

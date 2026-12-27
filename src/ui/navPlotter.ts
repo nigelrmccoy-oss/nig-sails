@@ -15,6 +15,7 @@ const MIN_ZOOM = 2;
 const MAX_ZOOM = 15;
 const MAX_LAT = 85.05112877;
 const MAX_TILE_CACHE = 256;
+const OSM_MAX_TILE_ZOOM = 19;
 const DRAG_THRESHOLD_PX = 5;
 const SHOAL_MARGIN_M = 1.5;
 
@@ -570,6 +571,9 @@ export function mountNavPlotter(callbacks: NavPlotterCallbacks): NavPlotterHandl
 
   // --- Tile Loader ---
   function getTile(layer: 'osm' | 'seamark', z: number, x: number, y: number): HTMLImageElement | null {
+    // OSM raster tiles stop at zoom 19 (z20+ returns HTTP 400). The plotter
+    // currently caps at MAX_ZOOM 15, but guard the request anyway.
+    if (layer === 'osm' && z > OSM_MAX_TILE_ZOOM) return null;
     const n = 1 << z;
     if (y < 0 || y >= n) return null;
     const wrappedX = ((x % n) + n) % n;

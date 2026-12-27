@@ -1,6 +1,6 @@
 {
   "name": "nig-sails",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Unofficial Google Earth-style nautical globe (Vite + TypeScript + CesiumJS). Open layers only; no TeleGeography, Street View, or Apple Maps.",
   "license": "MIT",

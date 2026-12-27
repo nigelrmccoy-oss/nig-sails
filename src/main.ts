@@ -35,9 +35,13 @@ const cache = bindCache('nig-sails-map');
 // (same stack as grid-globe, including the baseLayer fix). Cable-globe's
 // open cable fixtures and historic ESTIMATE routes are reused as one layer.
 Cesium.Ion.defaultAccessToken = '';
+// OSM raster tiles stop at zoom 19; without maximumLevel Cesium requests z20+
+// (HTTP 400 / CORS errors). Capping here makes Cesium overzoom the z19 tiles.
+const OSM_MAX_ZOOM = 19;
 const osm = new Cesium.OpenStreetMapImageryProvider({
   url: ENDPOINTS.osmTiles,
   credit: ODBL_CREDIT,
+  maximumLevel: OSM_MAX_ZOOM,
 });
 const viewer = new Cesium.Viewer('cesiumContainer', {
   animation: false,
