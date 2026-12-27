@@ -1,0 +1,499 @@
+/* ECDIS / 2D Nautical Chart Plotter Modal Styles */
+
+.ns-plotter-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(2, 9, 16, 0.78);
+  backdrop-filter: blur(6px);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.ns-plotter-backdrop[hidden] {
+  display: none;
+}
+
+.ns-plotter-modal {
+  width: min(1240px, 96vw);
+  height: min(820px, 92vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #2b5068;
+  background: #081521;
+  color: #e6f2fa;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+.ns-plotter-modal.is-day {
+  background: #f1f6fa;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+/* Header */
+.ns-plotter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: #0b1c2b;
+  border-bottom: 1px solid #1e3a4f;
+  flex-wrap: wrap;
+}
+.ns-plotter-modal.is-day .ns-plotter-header {
+  background: #e2edf5;
+  border-bottom-color: #cbd5e1;
+}
+
+.ns-plotter-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.ns-plotter-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(56, 232, 255, 0.16);
+  border: 1px solid #38e8ff;
+  color: #7ee3f2;
+  font: 700 0.7rem/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+.ns-plotter-modal.is-day .ns-plotter-badge {
+  background: #0284c7;
+  border-color: #0369a1;
+  color: #ffffff;
+}
+
+.ns-plotter-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.ns-plotter-vessel {
+  font-size: 0.78rem;
+  color: #8eb6cf;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ns-plotter-modal.is-day .ns-plotter-vessel {
+  color: #334155;
+}
+
+.ns-plotter-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* Warning / Info Toast */
+.ns-plotter-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.48rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+}
+.ns-plotter-toast[hidden] {
+  display: none;
+}
+.ns-plotter-toast.is-warn {
+  background: rgba(180, 118, 12, 0.25);
+  border-bottom-color: #e3b341;
+  color: #ffe7a8;
+}
+.ns-plotter-toast.is-danger {
+  background: rgba(185, 28, 28, 0.32);
+  border-bottom-color: #ef4444;
+  color: #fecaca;
+}
+.ns-plotter-toast.is-info {
+  background: rgba(14, 116, 144, 0.28);
+  border-bottom-color: #38e8ff;
+  color: #cffafe;
+}
+.ns-plotter-modal.is-day .ns-plotter-toast.is-warn {
+  background: #fef3c7;
+  color: #78350f;
+}
+.ns-plotter-modal.is-day .ns-plotter-toast.is-danger {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+.ns-plotter-modal.is-day .ns-plotter-toast.is-info {
+  background: #e0f2fe;
+  color: #0c4a6e;
+}
+.ns-plotter-toast-msg {
+  flex: 1;
+}
+.ns-plotter-toast-dismiss {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.1rem 0.35rem;
+}
+
+/* Split Body */
+.ns-plotter-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+/* Left 2D Chart Canvas */
+.ns-plotter-chart-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  background: #06131f;
+  overflow: hidden;
+}
+.ns-plotter-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.ns-plotter-zoom-controls {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.ns-plotter-zoom-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid #2b5068;
+  background: rgba(8, 22, 34, 0.88);
+  color: #e6f2fa;
+  font: 700 1rem/1 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+.ns-plotter-zoom-btn:hover {
+  background: #16364d;
+  border-color: #56d6e6;
+}
+
+.ns-plotter-hint {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 5px;
+  background: rgba(6, 17, 29, 0.8);
+  border: 1px solid rgba(61, 184, 201, 0.32);
+  color: #b9d7e8;
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+
+.ns-plotter-cursor-readout {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.65rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 5px;
+  background: rgba(6, 17, 29, 0.86);
+  border: 1px solid #26455c;
+  color: #d8f3ff;
+  font: 600 0.72rem/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  pointer-events: none;
+}
+
+/* Right Sidebar */
+.ns-plotter-sidebar {
+  width: 370px;
+  max-width: 42%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  background: #0b1824;
+  border-left: 1px solid #1e3a4f;
+  overflow-y: auto;
+}
+.ns-plotter-modal.is-day .ns-plotter-sidebar {
+  background: #f8fafc;
+  border-left-color: #cbd5e1;
+}
+
+.ns-plotter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.65rem 0.7rem;
+  border-radius: 8px;
+  background: #0f2030;
+  border: 1px solid #1f394d;
+}
+.ns-plotter-modal.is-day .ns-plotter-panel {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.ns-plotter-legs-panel {
+  flex: 1 1 auto;
+  min-height: 180px;
+}
+
+.ns-plotter-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #82c8dc;
+}
+.ns-plotter-modal.is-day .ns-plotter-panel-title {
+  color: #0369a1;
+}
+
+.ns-plotter-select {
+  width: 100%;
+  padding: 0.42rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid #2a4c64;
+  background: #091622;
+  color: #e6f2fa;
+  font-size: 0.8rem;
+}
+.ns-plotter-modal.is-day .ns-plotter-select {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.ns-plotter-slider {
+  width: 100%;
+  accent-color: #38e8ff;
+}
+.ns-plotter-speed-val {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: #ffe7a8;
+  font-size: 0.8rem;
+}
+.ns-plotter-modal.is-day .ns-plotter-speed-val {
+  color: #0f172a;
+}
+
+.ns-plotter-btn-row {
+  display: flex;
+  gap: 0.4rem;
+}
+.ns-plotter-btn-row .ns-plotter-btn {
+  flex: 1;
+}
+
+.ns-plotter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid #2b4d66;
+  background: #13283a;
+  color: #d8ecf8;
+  font: 600 0.78rem/1.2 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.ns-plotter-btn:hover {
+  background: #1b3a52;
+  border-color: #56d6e6;
+}
+.ns-plotter-modal.is-day .ns-plotter-btn {
+  background: #e2e8f0;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+.ns-plotter-modal.is-day .ns-plotter-btn:hover {
+  background: #cbd5e1;
+}
+
+.ns-plotter-btn.is-primary {
+  background: #155e42;
+  border-color: #3fb950;
+  color: #eaffef;
+}
+.ns-plotter-btn.is-primary:hover {
+  background: #1d7a55;
+  border-color: #6ee787;
+}
+.ns-plotter-btn.is-accent {
+  background: #164e63;
+  border-color: #38e8ff;
+  color: #ecfeff;
+}
+.ns-plotter-btn.is-accent:hover {
+  background: #1c6580;
+}
+.ns-plotter-btn.is-danger {
+  background: #47181d;
+  border-color: #b93842;
+  color: #ffd5d8;
+}
+.ns-plotter-btn.is-danger:hover {
+  background: #612027;
+  border-color: #ef4444;
+}
+
+.ns-plotter-route-badge {
+  padding: 0.12rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  background: #162b3d;
+  border: 1px solid #2b4d66;
+  color: #9dc2d8;
+}
+.ns-plotter-route-badge.is-active {
+  background: rgba(63, 185, 80, 0.2);
+  border-color: #3fb950;
+  color: #86efac;
+}
+
+/* Route Leg Table */
+.ns-plotter-table-wrap {
+  flex: 1 1 auto;
+  min-height: 90px;
+  overflow-y: auto;
+  border: 1px solid #1b3244;
+  border-radius: 6px;
+}
+.ns-plotter-modal.is-day .ns-plotter-table-wrap {
+  border-color: #cbd5e1;
+}
+
+.ns-plotter-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+}
+.ns-plotter-table th,
+.ns-plotter-table td {
+  padding: 0.32rem 0.35rem;
+  border-bottom: 1px solid #192f40;
+  text-align: left;
+  white-space: nowrap;
+}
+.ns-plotter-modal.is-day .ns-plotter-table th,
+.ns-plotter-modal.is-day .ns-plotter-table td {
+  border-bottom-color: #e2e8f0;
+}
+.ns-plotter-table th {
+  position: sticky;
+  top: 0;
+  background: #0d1d2b;
+  color: #8eb6cf;
+  font-weight: 700;
+}
+.ns-plotter-modal.is-day .ns-plotter-table th {
+  background: #e2edf5;
+  color: #334155;
+}
+.ns-plotter-table tr.is-active-leg {
+  background: rgba(56, 232, 255, 0.14);
+}
+.ns-plotter-wp-name {
+  max-width: 98px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ns-plotter-table td.is-shoal {
+  color: #fbbf24;
+  font-weight: 700;
+}
+.ns-plotter-table td.is-land {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.ns-plotter-row-actions {
+  display: flex;
+  gap: 0.16rem;
+}
+.ns-plotter-row-actions button {
+  padding: 0.1rem 0.28rem;
+  border-radius: 4px;
+  border: 1px solid #2b4d66;
+  background: #102334;
+  color: #d8ecf8;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.ns-plotter-row-actions button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.ns-plotter-row-actions button:hover:not(:disabled) {
+  border-color: #56d6e6;
+}
+
+.ns-plotter-empty {
+  text-align: center;
+  white-space: normal !important;
+  color: #8aa5b8;
+  padding: 0.85rem 0.5rem !important;
+}
+
+.ns-plotter-totals {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.35rem;
+  border-top: 1px solid #1e384b;
+  font-size: 0.78rem;
+  color: #b9d7e8;
+}
+.ns-plotter-totals strong {
+  color: #ffe7a8;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+.ns-plotter-modal.is-day .ns-plotter-totals {
+  border-top-color: #cbd5e1;
+  color: #334155;
+}
+.ns-plotter-modal.is-day .ns-plotter-totals strong {
+  color: #0f172a;
+}
+
+@media (max-width: 860px) {
+  .ns-plotter-body {
+    flex-direction: column;
+  }
+  .ns-plotter-chart-wrap {
+    min-height: 48%;
+  }
+  .ns-plotter-sidebar {
+    width: 100%;
+    max-width: none;
+    border-left: none;
+    border-top: 1px solid #1e3a4f;
+  }
+}
+

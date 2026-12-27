@@ -15,7 +15,7 @@ export interface NavalGuideSection {
 }
 
 export const NAVAL_GUIDE_SECTIONS: readonly NavalGuideSection[] = [
-  { id: 'controls', title: 'Helm & Controls', summary: 'Keyboard helm shortcuts and full Xbox / PlayStation / 8BitDo game controller bindings.' },
+  { id: 'controls', title: 'Helm & Controls', summary: 'Setting a destination & following a track via the Nav Chart Plotter (N), keyboard helm shortcuts, and full Xbox / PlayStation / 8BitDo game controller bindings.' },
   { id: 'fleet', title: 'Fleet & Propulsion', summary: 'All 8 vessel classes and how steam, diesel, gas-turbine, nuclear PWR, and submarine diving behave.' },
   { id: 'glossary', title: 'Naval Terminology', summary: '36 essential nautical terms from UKC and Squat to COLREGs and Crush Depth.' },
   { id: 'charts', title: 'Harbour Charts & Buoyage', summary: 'OpenSeaMap seamarks, GEBCO/NOAA bathymetry, IALA Region A vs B, and COLREGs lights.' },
@@ -31,6 +31,7 @@ export const KEYBOARD_BINDINGS: readonly { readonly keys: string; readonly actio
   { keys: 'R / F', action: 'Submarine Dive deeper / Surface shallower' },
   { keys: 'P', action: 'Submarine toggle Periscope Depth (18 m) / Surface (0 m)' },
   { keys: 'C', action: 'Cycle Camera Mode (Follow → Bridge → Chart → Free Globe)' },
+  { keys: 'N', action: 'Open / Close the ECDIS Nav Chart Plotter pop-up (set destination & plot tracks)' },
   { keys: 'H or ?', action: 'Open / Close this Naval Help Guide' },
   { keys: 'Esc', action: 'Close open modal or guide overlay' },
 ] as const;
@@ -197,6 +198,20 @@ function renderTabBody(tab: NavalGuideTabId, filterText: string): string {
         `<tr><td><strong>${esc(b.input)}</strong></td><td class="ns-mono">${esc(b.xbox)}</td><td class="ns-mono">${esc(b.playstation)}</td><td>${esc(b.action)}${b.submarineNote ? `<br/><span class="ns-amber">Submarine: ${esc(b.submarineNote)}</span>` : ''}</td></tr>`,
     ).join('');
     return `
+      <h3>Setting a Destination &amp; Following a Track (All Boats)</h3>
+      <div class="ns-guide-cards">
+        <div class="ns-guide-card">
+          <strong>Option 1: ECDIS Nav Chart Plotter (N key or 🗺️ Nav Chart)</strong>
+          1. Press <strong>N</strong> (or click <strong>🗺️ Nav Chart</strong> in the Bridge HUD) to open the 2D nautical chart.<br/>
+          2. Pick any of the 20 world harbours in <em>Plot to Harbour</em> and click <strong>Set Destination</strong>, or click directly on open water / harbour diamonds on the OpenSeaMap chart to plot multi-leg waypoints.<br/>
+          3. Check the Route Legs table for true bearings, distances, seabed depths (shoal/land warnings), and leg ETAs, adjust your cruise speed slider, and click <strong>▶ Engage Route &amp; Speed</strong> — your vessel will steer leg-by-leg automatically.
+        </div>
+        <div class="ns-guide-card">
+          <strong>Option 2: Quick Globe Click-to-Plot &amp; Autopilot Holds</strong>
+          1. Switch to <strong>Chart</strong> or <strong>Free</strong> camera (<strong>C</strong> key) and click <strong>Set Waypoint</strong> in the Autopilot panel, then click the water on the 3D globe to drop waypoints.<br/>
+          2. Use <strong>HDG HOLD</strong> to hold a compass course, <strong>SPD HOLD</strong> to hold target knots (adjusting the Engine Order Telegraph automatically), and <strong>DEPTH HOLD</strong> on submarines to hold ordered depth or Periscope Depth (18 m).
+        </div>
+      </div>
       <h3>Game Controller (Xbox / PlayStation / 8BitDo / Standard)</h3>
       <p>Plug in or pair any standard controller and press any button to activate. The HUD pill turns green (<strong>🎮 Controller Ready</strong>) automatically.</p>
       <table class="ns-guide-table">
