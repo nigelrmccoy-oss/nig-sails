@@ -4,6 +4,7 @@ export type LayerId =
   | 'gebco'
   | 'emodnet-bathy'
   | 'noaa-bathy'
+  | 'openseamap'
   | 'ports'
   | 'lights'
   | 'lanes'
@@ -32,6 +33,7 @@ export const LAYERS: LayerDef[] = [
   { id: 'gebco', label: 'GEBCO bathymetry', group: 'bathymetry', defaultOn: true, status: 'live', source: 'GEBCO WMS GEBCO_LATEST (public domain)' },
   { id: 'emodnet-bathy', label: 'EMODnet bathymetry', group: 'bathymetry', defaultOn: false, status: 'live', source: 'EMODnet Bathymetry WMS emodnet:mean_multicolour (CC BY 4.0)' },
   { id: 'noaa-bathy', label: 'NOAA coastal DEM', group: 'bathymetry', defaultOn: false, status: 'live', source: 'NOAA NCEI Coastal Relief Model WMS CRM_mosaic (US public domain)' },
+  { id: 'openseamap', label: 'Harbour charts (OpenSeaMap)', group: 'nautical', defaultOn: true, status: 'live', source: 'OpenSeaMap seamark overlay tiles (ODbL)' },
   { id: 'ports', label: 'Ports (WPI large harbours)', group: 'nautical', defaultOn: true, status: 'baked', source: 'NGA World Port Index via HDX (public domain)' },
   { id: 'lights', label: 'Lights & buoys', group: 'nautical', defaultOn: false, status: 'baked', source: 'OpenSeaMap / OSM lighthouses (ODbL)' },
   { id: 'lanes', label: 'Shipping lanes', group: 'traffic', defaultOn: true, status: 'baked', source: 'Major corridors (ESTIMATE centerlines)' },
@@ -43,17 +45,13 @@ export const LAYERS: LayerDef[] = [
   { id: 'research', label: 'ROV / research sites', group: 'science', defaultOn: true, status: 'baked', source: 'NOAA OE, SOI, MBARI, ONC, OET' },
   { id: 'webcams', label: 'Undersea webcams', group: 'science', defaultOn: true, status: 'baked', source: 'Public livestream pages (link out)' },
   { id: 'buoys', label: 'NDBC buoys', group: 'live', defaultOn: true, status: 'baked', source: 'NOAA NDBC realtime2 text on click' },
-  { id: 'currents', label: 'Currents', group: 'live', defaultOn: false, status: 'live', source: 'Open-Meteo Marine arrows; demo arrows are ESTIMATE' },
-  { id: 'weather', label: 'Ocean weather', group: 'live', defaultOn: false, status: 'stub', source: 'Open-Meteo Marine is used by currents; OSCAR/HYCOM/WaveWatch stay documented' },
-  { id: 'ais', label: 'Live / demo ships', group: 'live', defaultOn: true, status: 'live', source: 'AISStream (proxy) or Digitraffic / Kystverket / DEMO' },
+  { id: 'currents', label: 'Surface currents', group: 'live', defaultOn: false, status: 'live', source: 'Open-Meteo Marine ocean_current_velocity/direction (CC BY 4.0)' },
+  { id: 'weather', label: 'Marine weather', group: 'live', defaultOn: false, status: 'live', source: 'Open-Meteo Marine wave/swell/wind (CC BY 4.0)' },
+  { id: 'ais', label: 'Live ships (AIS)', group: 'live', defaultOn: true, status: 'live', source: 'AISStream (user key) / Digitraffic (CC BY 4.0) / Kystverket (NLOD) / demo' },
 ];
 
 export function defaultEnabled(): Record<LayerId, boolean> {
-  const o = {} as Record<LayerId, boolean>;
-  for (const l of LAYERS) o[l.id] = l.defaultOn;
-  return o;
-}
-
-export function layerById(id: string): LayerDef | undefined {
-  return LAYERS.find((l) => l.id === id);
+  const out = {} as Record<LayerId, boolean>;
+  for (const l of LAYERS) out[l.id] = l.defaultOn;
+  return out;
 }

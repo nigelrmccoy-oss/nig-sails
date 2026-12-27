@@ -1,21 +1,6 @@
-import { mountHelp } from './helpPanel.ts';
-mountHelp({
-  title: 'Nig-Sails help',
-  how: [
-    'Use the layer list to turn bathymetry, ports, lanes, borders and ships on or off.',
-    'Live ships use the local AIS proxy through /ais on the same port as the page, then Digitraffic or demo ships.',
-  ],
-  controls: [
-    'Left drag: pan. Wheel: zoom. Middle drag: rotate.',
-    'H or ? Help (H): open this help.',
-  ],
-  glossary: [
-    ['AIS', 'Automatic Identification System ship positions.'],
-    ['Digitraffic', 'Open Finnish AIS feed used when the local proxy is down.'],
-    ['EEZ', 'Exclusive economic zone boundary.'],
-  ],
-});
-
+import './ui/helmStyle.css';
+import { mountNavalGuide } from './ui/navalGuide.ts';
+mountNavalGuide();
 import * as Cesium from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 import { bindCache, cacheKey, mayPersist } from './map/MapCache.ts';
@@ -39,6 +24,8 @@ import { demoShips, fetchOpenAis, heritageFleet, parseAisStreamMessage, pickAisM
 import { modelUrl } from './ships.ts';
 import { arrowSegment, demoCurrentArrows, fetchMarine, sampleFromMarine, viewSamplePoints } from './currents.ts';
 import { ENDPOINTS } from './endpoints.ts';
+import { openSeaMapSeamarkLayer } from './sim/bathymetryDepth.ts';
+import { mountDriveController } from './sim/driveController.ts';
 
 const cache = bindCache('nig-sails-map');
 
@@ -152,6 +139,16 @@ if (density.layers) {
 const ez = eezWms();
 imagery.eez = wms(ez);
 imagery.eez.show = enabled.eez;
+const seamark = openSeaMapSeamarkLayer();
+imagery.openseamap = viewer.imageryLayers.addImageryProvider(
+  new Cesium.UrlTemplateImageryProvider({
+    url: seamark.url,
+    credit: seamark.credit,
+    minimumLevel: seamark.minimumLevel,
+    maximumLevel: seamark.maximumLevel,
+  }),
+);
+imagery.openseamap.show = enabled.openseamap;
 const bordersFc = bordersCollection();
 if (bordersFc.features.length > 0) addGeo('borders', bordersFc, '#c5d0dc', false);
 
@@ -459,5 +456,7 @@ function refreshKpis(): void {
 document.querySelector('#foot')!.textContent =
   `${ODBL_CREDIT} · GEBCO (public domain) · EMODnet (CC BY 4.0) · open wreck, port, research and webcam sources. No TeleGeography. See SOURCES.md.`;
 
+const drive = mountDriveController(viewer, () => ships);
 void startAis();
 void cache;
+void drive;
