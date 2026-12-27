@@ -210,7 +210,7 @@ async function refreshLiveCurrents(): Promise<void> {
 viewer.camera.moveEnd.addEventListener(() => {
   if (!enabled.currents) return;
   window.clearTimeout(currentTimer);
-  currentTimer = window.setTimeout(() => { void refreshLiveCurrents(); }, 800);
+  currentTimer = window.setTimeout(() => { void refreshLiveCurrents(); }, 800, undefined);
 });
 
 async function placeShip(s: AisShip): Promise<void> {
