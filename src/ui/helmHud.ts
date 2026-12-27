@@ -189,6 +189,7 @@ export interface HelmHudCallbacks {
   readonly onSelectScenario?: (scenarioId: string) => void;
   readonly onSelectCameraMode?: (mode: CameraModeId) => void;
   readonly onOpenHelp?: () => void;
+  readonly onOpenNavPlotter?: () => void;
   readonly onTelegraphOrder?: (order: TelegraphOrder) => void;
   readonly onRudderCommand?: (deg: number) => void;
   readonly onThrusterCommand?: (norm: number) => void;
@@ -423,6 +424,13 @@ export function mountHelmHud(
   ctrlPill.className = 'ns-pill';
   ctrlPill.textContent = '🎮 No Controller';
 
+  // Nav Chart Plotter Button
+  const navChartTopBtn = document.createElement('button');
+  navChartTopBtn.type = 'button';
+  navChartTopBtn.className = 'ns-help-btn';
+  navChartTopBtn.textContent = '🗺️ Nav Chart (N)';
+  navChartTopBtn.addEventListener('click', () => callbacks.onOpenNavPlotter?.());
+
   // Help Button
   const helpBtn = document.createElement('button');
   helpBtn.type = 'button';
@@ -430,7 +438,7 @@ export function mountHelmHud(
   helpBtn.textContent = '? Guide (H)';
   helpBtn.addEventListener('click', () => callbacks.onOpenHelp?.());
 
-  topbar.append(vesselGroup, harbourGroup, scenarioGroup, camPills, ctrlPill, helpBtn);
+  topbar.append(vesselGroup, harbourGroup, scenarioGroup, camPills, ctrlPill, navChartTopBtn, helpBtn);
 
   // --- Bottom Bridge Deck ---
   const deck = document.createElement('div');
@@ -576,6 +584,7 @@ export function mountHelmHud(
       <button type="button" class="ns-sm-btn" data-f="anchorBtn">ANCHOR</button>
       <button type="button" class="ns-sm-btn" data-f="wpPickBtn">Set Waypoint</button>
       <button type="button" class="ns-sm-btn" data-f="wpClearBtn">Clear</button>
+      <button type="button" class="ns-sm-btn" data-f="navChartBtn">🗺️ Nav Chart</button>
     </div>
     <div class="ns-kv-grid">
       <div class="ns-kv"><span class="k">Target HDG</span><span class="v ns-mono ns-cyan" data-f="apHdg">000°</span></div>
@@ -612,6 +621,7 @@ export function mountHelmHud(
   pAp.querySelector('[data-f="anchorBtn"]')?.addEventListener('click', () => callbacks.onToggleAnchor?.());
   pAp.querySelector('[data-f="wpPickBtn"]')?.addEventListener('click', () => callbacks.onToggleClickWaypoint?.());
   pAp.querySelector('[data-f="wpClearBtn"]')?.addEventListener('click', () => callbacks.onClearRoute?.());
+  pAp.querySelector('[data-f="navChartBtn"]')?.addEventListener('click', () => callbacks.onOpenNavPlotter?.());
   pAp.querySelector('[data-f="subDepthHoldBtn"]')?.addEventListener('click', () => callbacks.onToggleDepthHold?.());
   pAp.querySelectorAll<HTMLButtonElement>('[data-sub-depth]').forEach((b) => {
     b.addEventListener('click', () => {

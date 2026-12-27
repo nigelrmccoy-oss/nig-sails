@@ -1,4 +1,5 @@
 import './ui/helmStyle.css';
+import './ui/navPlotterStyle.css';
 import { mountNavalGuide } from './ui/navalGuide.ts';
 mountNavalGuide();
 import * as Cesium from 'cesium';

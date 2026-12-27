@@ -23,6 +23,7 @@ import {
   initialBearingDeg,
   stepAutopilot,
   type AutopilotState,
+  type Waypoint,
 } from './autopilot.ts';
 import { depthAlarmState, sampleDepthM, underKeelClearance } from './bathymetryDepth.ts';
 import {
@@ -33,6 +34,7 @@ import {
   type MarineWeather,
 } from './oceanWeather.ts';
 import { createWaterVisuals } from './waterVisuals.ts';
+import { createHarbourVisuals } from './harbourVisuals.ts';
 import { createShipRenderer, type CameraMode } from './shipRenderer.ts';
 import { createGamepadHelm, pollGamepad } from '../ui/gamepadHelm.ts';
 import {
@@ -47,6 +49,11 @@ import {
   type VesselClassId,
 } from '../ui/helmHud.ts';
 import { isNavalGuideOpen, closeNavalGuide, openNavalGuide } from '../ui/navalGuide.ts';
+import {
+  mountNavPlotter,
+  type NavPlotterBreadcrumb,
+  type NavPlotterSnapshot,
+} from '../ui/navPlotter.ts';
 
 const CAMERA_MODES: readonly CameraMode[] = ['follow', 'bridge', 'chart', 'free'];
 const LIVE_WEATHER_REFRESH_S = 90;
@@ -144,7 +151,15 @@ export function mountDriveController(
   let liveWeatherInFlight = false;
 
   const waterVisuals = createWaterVisuals(viewer);
+  const harbourVisuals = createHarbourVisuals(viewer);
   const shipRenderer = createShipRenderer(viewer);
+
+  const MAX_BREADCRUMBS = 250;
+  let elapsedSimS = 0;
+  let breadcrumbs: NavPlotterBreadcrumb[] = [{ lat: vesselState.lat, lon: vesselState.lon }];
+  let lastBreadcrumbS = 0;
+  let lastBreadcrumbLat = vesselState.lat;
+  let lastBreadcrumbLon = vesselState.lon;
   shipRenderer.setCameraMode(cameraMode);
   const gamepad = createGamepadHelm();
 
@@ -228,7 +243,12 @@ export function mountDriveController(
       targetSpeedKt: Math.min(12, Math.round(activeVessel.maxSpeedKt * 0.6)),
       targetDepthM: 0,
     });
+    breadcrumbs = [{ lat, lon }];
+    lastBreadcrumbS = elapsedSimS;
+    lastBreadcrumbLat = lat;
+    lastBreadcrumbLon = lon;
     syncRouteEntities();
+    if (navPlotter.isOpen()) pushNavPlotterSnapshot();
     if (activeScenarioId === 'live') {
       refreshLiveWeatherIfNeeded(performance.now() / 1000, true);
     }
@@ -329,6 +349,149 @@ export function mountDriveController(
     })),
   ];
 
+  function pushNavPlotterSnapshot(): void {
+    const sc = activeScenarioId !== 'live' ? getScenarioById(activeScenarioId) : undefined;
+    const snap: NavPlotterSnapshot = {
+      shipLat: vesselState.lat,
+      shipLon: vesselState.lon,
+      headingDeg: vesselState.headingDeg,
+      sogKt: vesselState.sogKt,
+      maxSpeedKt: activeVessel.maxSpeedKt,
+      vesselName: activeVessel.name,
+      vesselDraftM: activeVessel.draftM,
+      route: autopilot.route,
+      activeWaypointIndex: autopilot.activeWaypointIndex,
+      routeActive: autopilot.routeActive,
+      spdHold: autopilot.spdHold,
+      targetSpeedKt: autopilot.targetSpeedKt,
+      harbours: WORLD_HARBOURS,
+      aisTargets: getAisShips().map((s) => ({
+        id: s.id,
+        name: s.name,
+        lat: s.lat,
+        lon: s.lon,
+        cogDeg: s.cog ?? s.heading,
+        sogKt: s.sog,
+      })),
+      icebergs: sc?.icebergs?.map((b, i) => ({
+        id: 'ice-' + i,
+        lat: b.lat,
+        lon: b.lon,
+        label: b.name,
+      })),
+      breadcrumbs,
+    };
+    navPlotter.update(snap);
+  }
+
+  const navPlotter = mountNavPlotter({
+    onAddWaypoint: (wp: Waypoint) => {
+      const nextRoute = [...autopilot.route, wp];
+      autopilot = {
+        ...autopilot,
+        route: nextRoute,
+        routeActive: true,
+        prevWaypoint: autopilot.prevWaypoint ?? { lat: vesselState.lat, lon: vesselState.lon },
+      };
+      syncRouteEntities();
+      if (navPlotter.isOpen()) pushNavPlotterSnapshot();
+    },
+    onSetRoute: (route: Waypoint[]) => {
+      const nextRoute = [...route];
+      autopilot = {
+        ...autopilot,
+        route: nextRoute,
+        activeWaypointIndex: 0,
+        routeActive: nextRoute.length > 0,
+        prevWaypoint: nextRoute.length > 0 ? { lat: vesselState.lat, lon: vesselState.lon } : undefined,
+      };
+      syncRouteEntities();
+      if (navPlotter.isOpen()) pushNavPlotterSnapshot();
+    },
+    onDeleteWaypoint: (index: number) => {
+      if (index < 0 || index >= autopilot.route.length) return;
+      const nextRoute = autopilot.route.filter((_, i) => i !== index);
+      let nextIdx = autopilot.activeWaypointIndex;
+      if (nextRoute.length === 0) {
+        nextIdx = 0;
+      } else if (index < nextIdx) {
+        nextIdx -= 1;
+      } else if (nextIdx >= nextRoute.length) {
+        nextIdx = nextRoute.length - 1;
+      }
+      autopilot = {
+        ...autopilot,
+        route: nextRoute,
+        activeWaypointIndex: nextIdx,
+        routeActive: nextRoute.length > 0 && autopilot.routeActive,
+        prevWaypoint: nextRoute.length > 0 ? autopilot.prevWaypoint : undefined,
+      };
+      syncRouteEntities();
+      if (navPlotter.isOpen()) pushNavPlotterSnapshot();
+    },
+    onMoveWaypoint: (fromIndex: number, toIndex: number) => {
+      const len = autopilot.route.length;
+      if (fromIndex < 0 || fromIndex >= len || toIndex < 0 || toIndex >= len || fromIndex === toIndex) return;
+      const nextRoute = [...autopilot.route];
+      const [moved] = nextRoute.splice(fromIndex, 1);
+      nextRoute.splice(toIndex, 0, moved);
+      let nextIdx = autopilot.activeWaypointIndex;
+      if (nextIdx === fromIndex) {
+        nextIdx = toIndex;
+      } else if (fromIndex < nextIdx && toIndex >= nextIdx) {
+        nextIdx -= 1;
+      } else if (fromIndex > nextIdx && toIndex <= nextIdx) {
+        nextIdx += 1;
+      }
+      autopilot = {
+        ...autopilot,
+        route: nextRoute,
+        activeWaypointIndex: clamp(nextIdx, 0, nextRoute.length - 1),
+      };
+      syncRouteEntities();
+      if (navPlotter.isOpen()) pushNavPlotterSnapshot();
+    },
+    onReverseRoute: () => {
+      if (autopilot.route.length <= 1) return;
+      autopilot = {
+        ...autopilot,
+        route: [...autopilot.route].reverse(),
+        activeWaypointIndex: 0,
+        prevWaypoint: { lat: vesselState.lat, lon: vesselState.lon },
+      };
+      syncRouteEntities();
+      if (navPlotter.isOpen()) pushNavPlotterSnapshot();
+    },
+    onClearRoute: () => {
+      clickToSetWaypoint = false;
+      autopilot = {
+        ...autopilot,
+        route: [],
+        activeWaypointIndex: 0,
+        routeActive: false,
+        prevWaypoint: undefined,
+      };
+      syncRouteEntities();
+      if (navPlotter.isOpen()) pushNavPlotterSnapshot();
+    },
+    onEngageRoute: (cruiseSpeedKt: number) => {
+      const clampedSpd = clamp(cruiseSpeedKt, 0, activeVessel.maxSpeedKt);
+      autopilot = {
+        ...autopilot,
+        routeActive: autopilot.route.length > 0,
+        spdHold: true,
+        targetSpeedKt: clampedSpd,
+        anchored: false,
+        prevWaypoint: autopilot.prevWaypoint ?? { lat: vesselState.lat, lon: vesselState.lon },
+      };
+      if (clampedSpd > 0 && EOT_TARGET_FRAC[manualTelegraph] <= 0) {
+        manualTelegraph = 'HALF_AHEAD';
+      }
+      syncRouteEntities();
+      if (navPlotter.isOpen()) pushNavPlotterSnapshot();
+    },
+  });
+
   const hud = mountHelmHud(
     document.body,
     {
@@ -358,6 +521,10 @@ export function mountDriveController(
       },
       onSelectVessel: selectVessel,
       onSelectHarbour: selectHarbour,
+      onOpenNavPlotter: () => {
+        navPlotter.toggle();
+        if (navPlotter.isOpen()) pushNavPlotterSnapshot();
+      },
       onSelectScenario: selectScenario,
       onSelectCameraMode: setCameraMode,
       onOpenHelp: () => openNavalGuide(),
@@ -503,6 +670,11 @@ export function mountDriveController(
     }
     if (lower === 'c') {
       cycleCameraMode();
+      return;
+    }
+    if (lower === 'n' && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      navPlotter.toggle();
+      if (navPlotter.isOpen()) pushNavPlotterSnapshot();
       return;
     }
 
@@ -789,6 +961,16 @@ export function mountDriveController(
     };
 
     vesselState = stepVessel(vesselState, activeVessel, helmInput, env, dt);
+    elapsedSimS += dt;
+
+    const movedSinceCrumbM = haversineNm(lastBreadcrumbLat, lastBreadcrumbLon, vesselState.lat, vesselState.lon) * 1852;
+    if (elapsedSimS - lastBreadcrumbS >= 3 || movedSinceCrumbM >= 40) {
+      breadcrumbs.push({ lat: vesselState.lat, lon: vesselState.lon });
+      if (breadcrumbs.length > MAX_BREADCRUMBS) breadcrumbs.shift();
+      lastBreadcrumbS = elapsedSimS;
+      lastBreadcrumbLat = vesselState.lat;
+      lastBreadcrumbLon = vesselState.lon;
+    }
 
     const isSubmerged = activeVessel.isSubmarine && vesselState.depthM > 4;
     waterVisuals.update(
@@ -802,6 +984,8 @@ export function mountDriveController(
       depthSample.depthM,
       dt,
     );
+
+    harbourVisuals.update(vesselState.lat, vesselState.lon, elapsedSimS);
 
     shipRenderer.update(
       {
@@ -939,6 +1123,9 @@ export function mountDriveController(
       };
 
       hud.update(snapshot);
+      if (navPlotter.isOpen()) {
+        pushNavPlotterSnapshot();
+      }
     }
   }
 
@@ -954,8 +1141,10 @@ export function mountDriveController(
       window.removeEventListener('keyup', onKeyUp);
       clickHandler.destroy();
       gamepad.destroy();
+      navPlotter.destroy();
       hud.destroy();
       shipRenderer.destroy();
+      harbourVisuals.destroy();
       waterVisuals.destroy();
       viewer.dataSources.remove(routeDs, true);
       viewer.scene.requestRenderMode = true;
