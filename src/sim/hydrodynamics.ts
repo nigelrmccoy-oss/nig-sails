@@ -5,6 +5,7 @@
  * ocean current drift, wave motion, submarine depth/ballast, and hazard checks.
  */
 
+import { sailThrustFraction } from './sailWind.ts';
 import type { VesselSpec } from './vessels.ts';
 import type { EOT, PropulsionState } from './propulsion.ts';
 import { createPropulsionState, stepPropulsion } from './propulsion.ts';
@@ -266,7 +267,8 @@ function stepSingle(
 
   // Quadratic drag calibrated so steady-state stwKt = vMaxKt at thrustFrac = 1.0
   const maxAccelKtPerS = vMaxKt / inertiaTauS;
-  const thrustAccel = propulsion.deliveredThrustFrac * maxAccelKtPerS;
+  const windSailFrac = vessel.modelId === 'sailboat' ? sailThrustFraction(env.windSpeedKt, env.windFromDeg, state.headingDeg) : 0;
+  const thrustAccel = (propulsion.deliveredThrustFrac + windSailFrac) * maxAccelKtPerS;
 
   // Shallow water increases hydrodynamic resistance & squat (Barrass approximation)
   const depthRatio = env.waterDepthM / Math.max(0.5, vessel.draftM);
